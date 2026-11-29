@@ -220,7 +220,13 @@
   "replace_q": "¿Reemplazar el archivo {0} por {1}?",
   "replace_yn": "Y = reemplazar   N = cancelar",
   "m_opened": "{0} abierto en el archivo {1}",
-  "m_badtxt": "No se puede abrir ese archivo"
+  "m_badtxt": "No se puede abrir ese archivo",
+  "cp_logo": "Logotipo: ◂ {0} ▸",
+  "font_sizeby": "Tamaño por: ◂ {0} ▸",
+  "sb_lines": "Líneas",
+  "sb_pct": "Porcentaje",
+  "font_pct": "Tamaño: ◂ {0}% ▸",
+  "cp_fontpct": "Fuente: {0}, {1}%"
  },
  "keyboards": [
   {

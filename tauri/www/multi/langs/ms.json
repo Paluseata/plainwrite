@@ -220,7 +220,13 @@
   "replace_q": "Gantikan Fail {0} dengan {1}?",
   "replace_yn": "Y = ganti   N = batal",
   "m_opened": "{0} dibuka dalam Fail {1}",
-  "m_badtxt": "Fail itu tidak dapat dibuka"
+  "m_badtxt": "Fail itu tidak dapat dibuka",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Saiz mengikut: ◂ {0} ▸",
+  "sb_lines": "Baris",
+  "sb_pct": "Peratus",
+  "font_pct": "Saiz: ◂ {0}% ▸",
+  "cp_fontpct": "Fon: {0}, {1}%"
  },
  "keyboards": []
 }

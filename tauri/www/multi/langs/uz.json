@@ -221,7 +221,13 @@
   "replace_q": "{0}-fayl {1} bilan almashtirilsinmi?",
   "replace_yn": "Y = almashtirish   N = bekor",
   "m_opened": "{0} {1}-faylda ochildi",
-  "m_badtxt": "Bu faylni ochib boʻlmadi"
+  "m_badtxt": "Bu faylni ochib boʻlmadi",
+  "cp_logo": "Logotip: ◂ {0} ▸",
+  "font_sizeby": "Oʻlcham: ◂ {0} ▸",
+  "sb_lines": "Qatorlar",
+  "sb_pct": "Foiz",
+  "font_pct": "Oʻlcham: ◂ {0}% ▸",
+  "cp_fontpct": "Shrift: {0}, {1}%"
  },
  "keyboards": [
   {

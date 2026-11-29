@@ -220,7 +220,13 @@
   "replace_q": "Troka Arkivu {0} ho {1}?",
   "replace_yn": "Y = troka   N = kansela",
   "m_opened": "{0} loke ona iha Arkivu {1}",
-  "m_badtxt": "La bele loke arkivu ne’e"
+  "m_badtxt": "La bele loke arkivu ne’e",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Tamañu tuir: ◂ {0} ▸",
+  "sb_lines": "Liña",
+  "sb_pct": "Persentajen",
+  "font_pct": "Tamañu: ◂ {0}% ▸",
+  "cp_fontpct": "Fonte: {0}, {1}%"
  },
  "keyboards": [
   {

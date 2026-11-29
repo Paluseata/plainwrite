@@ -220,7 +220,13 @@
   "replace_q": "Nahradiť súbor {0} súborom {1}?",
   "replace_yn": "Y = nahradiť   N = zrušiť",
   "m_opened": "{0} otvorený v súbore {1}",
-  "m_badtxt": "Tento súbor sa nedá otvoriť"
+  "m_badtxt": "Tento súbor sa nedá otvoriť",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Veľkosť podľa: ◂ {0} ▸",
+  "sb_lines": "Riadky",
+  "sb_pct": "Percentá",
+  "font_pct": "Veľkosť: ◂ {0}% ▸",
+  "cp_fontpct": "Písmo: {0}, {1}%"
  },
  "keyboards": [
   {

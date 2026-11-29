@@ -221,7 +221,13 @@
   "replace_q": "Înlocuiți fișierul {0} cu {1}?",
   "replace_yn": "Y = înlocuiește   N = anulează",
   "m_opened": "{0} deschis în fișierul {1}",
-  "m_badtxt": "Fișierul nu poate fi deschis"
+  "m_badtxt": "Fișierul nu poate fi deschis",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Mărime după: ◂ {0} ▸",
+  "sb_lines": "Rânduri",
+  "sb_pct": "Procent",
+  "font_pct": "Mărime: ◂ {0}% ▸",
+  "cp_fontpct": "Font: {0}, {1}%"
  },
  "keyboards": [
   {

@@ -220,7 +220,13 @@
   "replace_q": "Lecseréled a(z) {0}. fájlt erre: {1}?",
   "replace_yn": "Y = csere   N = mégse",
   "m_opened": "{0} megnyitva a(z) {1}. fájlban",
-  "m_badtxt": "Ez a fájl nem nyitható meg"
+  "m_badtxt": "Ez a fájl nem nyitható meg",
+  "cp_logo": "Logó: ◂ {0} ▸",
+  "font_sizeby": "Méret: ◂ {0} ▸",
+  "sb_lines": "Sorok",
+  "sb_pct": "Százalék",
+  "font_pct": "Méret: ◂ {0}% ▸",
+  "cp_fontpct": "Betűtípus: {0}, {1}%"
  },
  "keyboards": [
   {

@@ -220,7 +220,13 @@
   "replace_q": "Me whakakapi te Kōnae {0} ki te {1}?",
   "replace_yn": "Y = whakakapi   N = whakakore",
   "m_opened": "Kua whakatuwheratia a {0} ki te Kōnae {1}",
-  "m_badtxt": "Kāore e taea te whakatuwhera i taua kōnae"
+  "m_badtxt": "Kāore e taea te whakatuwhera i taua kōnae",
+  "cp_logo": "Waitohu: ◂ {0} ▸",
+  "font_sizeby": "Rahi mā: ◂ {0} ▸",
+  "sb_lines": "Rārangi",
+  "sb_pct": "Ōrau",
+  "font_pct": "Rahi: ◂ {0}% ▸",
+  "cp_fontpct": "Momotuhi: {0}, {1}%"
  },
  "keyboards": [
   {

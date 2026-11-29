@@ -220,7 +220,13 @@
   "replace_q": "Aizstāt failu {0} ar {1}?",
   "replace_yn": "Y = aizstāt   N = atcelt",
   "m_opened": "{0} atvērts failā {1}",
-  "m_badtxt": "Šo failu nevar atvērt"
+  "m_badtxt": "Šo failu nevar atvērt",
+  "cp_logo": "Logotips: ◂ {0} ▸",
+  "font_sizeby": "Izmērs pēc: ◂ {0} ▸",
+  "sb_lines": "Rindas",
+  "sb_pct": "Procenti",
+  "font_pct": "Izmērs: ◂ {0}% ▸",
+  "cp_fontpct": "Fonts: {0}, {1}%"
  },
  "keyboards": [
   {

@@ -220,7 +220,13 @@
   "replace_q": "Pakeisti {0} failą failu {1}?",
   "replace_yn": "Y = pakeisti   N = atšaukti",
   "m_opened": "{0} atidarytas {1} faile",
-  "m_badtxt": "Šio failo atidaryti nepavyko"
+  "m_badtxt": "Šio failo atidaryti nepavyko",
+  "cp_logo": "Logotipas: ◂ {0} ▸",
+  "font_sizeby": "Dydis pagal: ◂ {0} ▸",
+  "sb_lines": "Eilutės",
+  "sb_pct": "Procentai",
+  "font_pct": "Dydis: ◂ {0}% ▸",
+  "cp_fontpct": "Šriftas: {0}, {1}%"
  },
  "keyboards": [
   {

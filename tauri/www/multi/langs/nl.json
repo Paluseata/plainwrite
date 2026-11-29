@@ -220,7 +220,13 @@
   "replace_q": "Bestand {0} vervangen door {1}?",
   "replace_yn": "Y = vervangen   N = annuleren",
   "m_opened": "{0} geopend in bestand {1}",
-  "m_badtxt": "Dit bestand kan niet worden geopend"
+  "m_badtxt": "Dit bestand kan niet worden geopend",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Grootte in: ◂ {0} ▸",
+  "sb_lines": "Regels",
+  "sb_pct": "Percentage",
+  "font_pct": "Grootte: ◂ {0}% ▸",
+  "cp_fontpct": "Lettertype: {0}, {1}%"
  },
  "keyboards": [
   {

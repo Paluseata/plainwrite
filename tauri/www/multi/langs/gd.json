@@ -220,7 +220,13 @@
   "replace_q": "A bheil thu airson {1} a chur an àite Faidhle {0}?",
   "replace_yn": "Y = cuir na àite   N = sguir dheth",
   "m_opened": "Chaidh {0} fhosgladh ann am Faidhle {1}",
-  "m_badtxt": "Cha ghabh am faidhle sin fhosgladh"
+  "m_badtxt": "Cha ghabh am faidhle sin fhosgladh",
+  "cp_logo": "Suaicheantas: ◂ {0} ▸",
+  "font_sizeby": "Meud a-rèir: ◂ {0} ▸",
+  "sb_lines": "Loidhnichean",
+  "sb_pct": "Ceudad",
+  "font_pct": "Meud: ◂ {0}% ▸",
+  "cp_fontpct": "Cruth-clò: {0}, {1}%"
  },
  "keyboards": [
   {

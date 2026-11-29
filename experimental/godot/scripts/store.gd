@@ -2,7 +2,7 @@ extends Node
 # Settings, the eight files, and the fixed tables (text sizes, fonts, screen palettes).
 # Everything is kept in user://plainwrite.json, written a quarter of a second after the last change.
 
-const VERSION = "Godot port 1.09"
+const VERSION = "Godot port 1.1"
 const SAVE_PATH = "user://plainwrite.json"
 
 # Text sizes: how many lines fit on the screen, and roughly how many characters across.
@@ -155,7 +155,7 @@ func defaults() -> Dictionary:
 		"bg_kind": 0, "bg_grad": 0, "bg_scheme": 0, "bg_shape": 0, "bg_angle": 160, "bg_pattern": 0,
 		"bg_style": 1, "bg_size": 1.0, "bg_pixel": 3, "bg_seed": 1, "bg_dim": 0, "bg_pic": "", "bg_fit": 0,
 		"bg_pic_scale": 100, "bg_sharp": false, "pwr": "auto", "bg_pix": false, "bg_pix_size": 4, "bg_dither": false,
-		"screen_border": false, "border_col": 0,
+		"screen_border": false, "border_col": 0, "logo_caps": true,
 	}
 
 

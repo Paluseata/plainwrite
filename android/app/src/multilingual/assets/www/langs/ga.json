@@ -220,7 +220,13 @@
   "replace_q": "Cuir {1} in ionad Comhad {0}?",
   "replace_yn": "Y = ionadaigh   N = cealaigh",
   "m_opened": "{0} oscailte i gComhad {1}",
-  "m_badtxt": "Ní féidir an comhad sin a oscailt"
+  "m_badtxt": "Ní féidir an comhad sin a oscailt",
+  "cp_logo": "Lógó: ◂ {0} ▸",
+  "font_sizeby": "Méid de réir: ◂ {0} ▸",
+  "sb_lines": "Línte",
+  "sb_pct": "Céatadán",
+  "font_pct": "Méid: ◂ {0}% ▸",
+  "cp_fontpct": "Cló: {0}, {1}%"
  },
  "keyboards": [
   {

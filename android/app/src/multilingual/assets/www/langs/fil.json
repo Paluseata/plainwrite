@@ -221,7 +221,13 @@
   "replace_q": "Palitan ang File {0} ng {1}?",
   "replace_yn": "Y = palitan   N = kanselahin",
   "m_opened": "Nabuksan ang {0} sa File {1}",
-  "m_badtxt": "Hindi mabuksan ang file na iyan"
+  "m_badtxt": "Hindi mabuksan ang file na iyan",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Laki ayon sa: ◂ {0} ▸",
+  "sb_lines": "Linya",
+  "sb_pct": "Porsiyento",
+  "font_pct": "Laki: ◂ {0}% ▸",
+  "cp_fontpct": "Font: {0}, {1}%"
  },
  "keyboards": [
   {

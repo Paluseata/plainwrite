@@ -220,7 +220,13 @@
   "replace_q": "Rhoi {1} yn lle Ffeil {0}?",
   "replace_yn": "Y = amnewid   N = canslo",
   "m_opened": "Agorwyd {0} yn Ffeil {1}",
-  "m_badtxt": "Methu agor y ffeil honno"
+  "m_badtxt": "Methu agor y ffeil honno",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Maint yn ôl: ◂ {0} ▸",
+  "sb_lines": "Llinellau",
+  "sb_pct": "Canran",
+  "font_pct": "Maint: ◂ {0}% ▸",
+  "cp_fontpct": "Ffont: {0}, {1}%"
  },
  "keyboards": [
   {

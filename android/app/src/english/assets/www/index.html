@@ -35,6 +35,12 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;
 .logo{font-family:"Jost",system-ui,sans-serif;text-transform:none;letter-spacing:-.01em;font-weight:300;white-space:nowrap}
 .logo b{font-weight:600}
 .brandbar .logo{font-size:19px;color:var(--brandb);line-height:1}
+/* the uppercase logo (default): PLAINWRITE in Jost Extra Bold with wide letter spacing.
+   padding-left balances the spacing after the last letter, so the word stays centred */
+body.logo-caps .logo{text-transform:uppercase;font-weight:800;letter-spacing:.2em}
+body.logo-caps .logo b{font-weight:inherit}
+body.logo-caps .brandbar .logo{font-size:16px}
+body.logo-caps .splash .logo{font-size:.6em;padding-left:.2em}
 .brandbar .logo b{color:var(--brandb)}
 .splash{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .25s}
 /* power-on logo: version in the bottom left corner, battery gauge in the top right, in the screen's pixel font */
@@ -303,7 +309,7 @@ html.deskwin .sheet{position:relative;left:auto;bottom:auto;transform:none;width
     <h3>Moving and selecting</h3>
     <ul>
       <li>Tap the text to place the cursor.</li>
-      <li>The arrow keys, <kbd>Home</kbd> and <kbd>End</kbd> follow the lines as they wrap on screen.</li>
+      <li>The arrow keys follow the lines as they wrap on screen. <kbd>Home</kbd> and <kbd>End</kbd> go to the start and end of the file.</li>
       <li><kbd>↑</kbd> and <kbd>↓</kbd> move to the point directly above or below, and keep that column across shorter lines.</li>
       <li><kbd>Insert</kbd> switches between insert and overtype. The cursor changes shape in overtype.</li>
       <li>Hold <kbd>Shift</kbd> with the arrows, <kbd>Home</kbd> or <kbd>End</kbd> to select. Typing replaces the selection. Cut, copy, paste and select all work as normal.</li>
@@ -316,7 +322,7 @@ html.deskwin .sheet{position:relative;left:auto;bottom:auto;transform:none;width
       <li><kbd>print</kbd> is not available yet.</li>
       <li><kbd>spell check</kbd> checks the file from the cursor to the end, then from the top. For each misspelt word, <kbd>←</kbd> <kbd>→</kbd> choose a suggestion, Skip or Add to dictionary, and <kbd>↵</kbd> applies it. <kbd>esc</kbd> stops. It uses the dictionary for your menu language, downloaded the first time and kept on this device, so it works offline after that. Dictionaries come from the Hunspell project used by LibreOffice. Filipino uses a Tagalog word list from the tl-wordlist project. Finnish, Indonesian, Malay, Māori, Tetun, Uzbek, toki pona, Belarusian, Kazakh, Kyrgyz and Tajik have none yet.</li>
       <li><kbd>find</kbd>: type a word and press <kbd>↵</kbd>. Press <kbd>find</kbd> and <kbd>↵</kbd> again for the next match.</li>
-      <li><kbd>home</kbd> and <kbd>end</kbd> go to the start or end of the line.</li>
+      <li><kbd>home</kbd> and <kbd>end</kbd> go to the start or end of the file.</li>
       <li><kbd>applets</kbd> opens the applet menu.</li>
       <li><kbd>send</kbd> types out or saves the current file. See Send and saving.</li>
     </ul>
@@ -345,7 +351,7 @@ html.deskwin .sheet{position:relative;left:auto;bottom:auto;transform:none;width
     <h3>Fonts</h3>
     <ul>
       <li>Open the font screen with <kbd>Aa</kbd>, <b>Control Panel → Font</b>, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>.</li>
-      <li><b>Size</b>: 4 to 12 lines on screen.</li>
+      <li><b>Size by</b>: Lines or Percentage. With Lines, <b>Size</b> sets 4 to 12 lines on screen. With Percentage, <b>Size</b> scales the text from 50% to 300% of the standard 6-line size, and the screen shows as many lines as fit.</li>
       <li><b>Line spacing</b> adds space between lines. <b>Character spacing</b>: Auto, Monospace or Proportional.</li>
       <li><b>Check characters…</b> tests the font against 342 Latin letters and symbols, plus Cyrillic or Greek when one of those languages is in use. It lists missing characters and shows sample text. Missing Latin characters are taken from a similar font.</li>
       <li>With a Cyrillic or Greek menu or input language, the font list only shows fonts that have the whole alphabet. Your previous font returns when you switch back to a Latin language.</li>
@@ -407,6 +413,7 @@ html.deskwin .sheet{position:relative;left:auto;bottom:auto;transform:none;width
       <li><b>Key colours…</b>: set a key colour and a text colour for a row, every key, one key or the device body. <b>Gradient</b> fades a colour into a second one. While it is open, tap a key on the device to select it.</li>
       <li><b>Power colour</b>: the light on the on/off key. Auto adjusts the theme's colour so it stays visible. You can also pick Green, Red, Amber, Blue, White or Pink.</li>
       <li><b>Background…</b>: what shows behind the device. Plain, Gradient, Pattern, Generated or Picture, with Dim. <b>Pixel rendering</b> draws it in large pixels. Gradients can also be dithered.</li>
+      <li><b>Logo</b>: PLAINWRITE (default) or plainwrite, on the device and on the start-up screen.</li>
       <li><b>Current file</b>: how the active file key is marked. Pressed (default), Outline or Dot.</li>
       <li><b>Bevels</b>: presets and sliders for corners, edges, key height, key shine and Device shadow.</li>
       <li><b>Custom CSS…</b>: restyle anything. <b>Insert example</b> shows the colour variables and a wood-grain body. <b>Clear</b> removes it.</li>
@@ -532,7 +539,7 @@ window.plainwriteFocus=()=>{if(typeof mode!=='undefined'&&mode==='control')rende
 const DESK=window.PlainwriteDesktop&&window.PlainwriteDesktop.fitWindow?window.PlainwriteDesktop:null;
 const FONTS=[{name:'Large',lines:4,cols:26},{name:'Medium',lines:5,cols:33},{name:'Standard',lines:6,cols:40},{name:'Small',lines:8,cols:48},{name:'Smaller',lines:10,cols:56},{name:'Tiny',lines:12,cols:64}];
 // Filled in by build.py with the version and edition ("Version 63 (English)"); "Development version" when run from source.
-const APP_VER='Version 1.09 (English)';
+const APP_VER='Version 1.1 (English)';
 // ================= ABOUT SCREEN TEXT (edit freely) =================
 // Shown under Applets > About. Each line below is its own paragraph;
 // long lines wrap to the screen automatically, and ▲▼ scroll if it doesn't fit.
@@ -558,11 +565,11 @@ const LANGS=[{id:'en',name:'English (US)'},{id:'en-GB',name:'English (UK)'},{id:
 const CORE_LANGS=LANGS.length;
 const I18N={
 en:{applets_hdr:'Applets  ▲▼ then ↵',app_writer:'Writer',app_calc:'Calculator',app_tutor:'Typing Tutor',app_font:'Font',app_control:'Control Panel',app_about:'About',
-  cp_hdr:'Control Panel  Esc or Backspace to exit',cp_font:'Font: {0}, {1} lines',cp_screen:'Screen: ◂ {0} ▸',cp_dark:'Dark mode: ◂ {0} ▸',dark_off:'Off',dark_on:'On',dark_auto:'Match device',
+  cp_hdr:'Control Panel  Esc or Backspace to exit',cp_font:'Font: {0}, {1} lines',cp_fontpct:'Font: {0}, {1}%',cp_screen:'Screen: ◂ {0} ▸',cp_dark:'Dark mode: ◂ {0} ▸',dark_off:'Off',dark_on:'On',dark_auto:'Match device',
   cp_palette_new:'Make a palette…',cp_palette_edit:'Edit this palette…',cp_device:'Device: ◂ {0} ▸',cp_css:'Custom CSS…',cp_full:'Full screen: {0}',
   cp_menulang:'Menu language: ◂ {0} ▸',cp_input:'Input language: ◂ {0} ▸',cp_keymap:'View keyboard layout…',cp_blink:'Cursor blink: {0}',on:'On',off:'Off',
   cp_mem:'Memory: {0} chars, {1}/8 files',cp_erase:'Erase all files',cp_erase_confirm:'Erase ALL files? ↵=yes',
-  font_hdr:'Font   esc=done',font_font:'Font: ◂ {0} ▸',font_missing:' (missing)',font_size:'Size: ◂ {0} lines ▸',font_spacing:'Character spacing: ◂ {0} ▸',font_linesp:'Line spacing: ◂ {0} ▸',fl_hdr:'Choose a font  Esc or Backspace to go back',
+  font_hdr:'Font   esc=done',font_font:'Font: ◂ {0} ▸',font_missing:' (missing)',font_size:'Size: ◂ {0} lines ▸',font_pct:'Size: ◂ {0}% ▸',font_sizeby:'Size by: ◂ {0} ▸',sb_lines:'Lines',sb_pct:'Percentage',font_spacing:'Character spacing: ◂ {0} ▸',font_linesp:'Line spacing: ◂ {0} ▸',fl_hdr:'Choose a font  Esc or Backspace to go back',
   sp_auto_mono:'Auto (mono)',sp_auto_prop:'Auto (proportional)',sp_mono:'Monospace',sp_prop:'Proportional',
   font_check:'Check characters…',font_import:'Import font…',font_remove:'Remove this font',
   calc_hdr:'Calculator  Esc or Backspace to exit',tutor_hdr:'Typing Tutor: pick a lesson',les_home:'Home row',les_top:'Top row',les_bottom:'Bottom row',les_num:'Numbers',les_sent:'Sentences',
@@ -582,7 +589,7 @@ send_app:'Type into another program',send_click:'Click where the text should go'
   sp_done:'Spell check finished: {0} changed',sp_ok:'No spelling mistakes found',esc_abort:'Press Esc to abort transfer',esc_abort_short:'Esc to abort',
   cp_pwr:'Power color: ◂ {0} ▸',pwr_auto:'Auto',pwr_custom:'Custom',c_green:'Green',c_red:'Red',c_amber:'Amber',c_blue:'Blue',c_white:'White',c_pink:'Pink',
   cp_keycols:'Key colors…',cp_bg:'Background…',cp_pos:'Position: ◂ {0} ▸',pos_free:'Movable',pos_fixed:'Fixed',cp_place:'Place: ◂ {0} ▸',
-  pl_default:'Default',pl_custom:'Where you put it',pl_center:'Center',pl_top:'Top',pl_bottom:'Bottom',pl_tl:'Top left',pl_tr:'Top right',pl_bl:'Bottom left',pl_br:'Bottom right',cp_frame:'Screen frame: ◂ {0} ▸',cp_win:'Window: ◂ {0} ▸',win_dev:'Device only',win_norm:'Normal',cp_paled:'Palette editor',cp_deved:'Device editor',cp_tcon:'Text contrast: ◂ {0} ▸',cp_size:'Screen size: ◂ {0} ▸',cp_custsize:'Custom screen size…',d_easy:'Easy',d_normal:'Normal',d_hard:'Hard',cp_cursor:'Cursor: ◂ {0} ▸',cur_block:'Full block',cur_line:'Tall line',cur_under:'Underscore',m_over:'Typing over text',m_ins:'Inserting text',cp_selgap:'Gaps between selected lines: {0}',st_paste:'Pasted {0} words',st_recv:'Receiving text… {0} words',st_done:'Received {0} words',bat_quip:'The real thing will always have better battery life!',cp_actfile:'Current file: ◂ {0} ▸',af_outline:'Outline',af_pressed:'Pressed',af_dot:'Dot',cp_bevels:'Bevels',cp_battery:'Battery',cp_kbdset:'Keyboard settings',cp_powset:'Power settings',cp_repeat:'Key repeat: {0}',cp_sticky:'Sticky keys: {0}',cp_sound:'Key sound: ◂ {0} ▸',snd_click:'Click',snd_soft:'Soft',snd_type:'Typewriter',snd_own:'Own file',cp_sndfile:'Choose sound file…',m_sticky:'Shift for next key',snd_bad:"Can't play that sound file",bat_charging:'Charging',bat_full:'Fully charged',bat_on:'On battery',bat_left:'About {0} left',bat_none:"Battery level isn't available here",sz_normal:'Normal',sz_custom:'Custom',sz_full:'Full screen',sz_land:'{0} landscape',cp_bcon:'Background contrast: ◂ {0} ▸',app_games:'Games',g_hdr:'Games  Esc or Backspace to exit',g_snake:'Snake',g_dino:'Dino Jump',g_words:'Same & Opposite',g_simon:'Simon Says',
+  pl_default:'Default',pl_custom:'Where you put it',pl_center:'Center',pl_top:'Top',pl_bottom:'Bottom',pl_tl:'Top left',pl_tr:'Top right',pl_bl:'Bottom left',pl_br:'Bottom right',cp_frame:'Screen frame: ◂ {0} ▸',cp_win:'Window: ◂ {0} ▸',win_dev:'Device only',win_norm:'Normal',cp_paled:'Palette editor',cp_deved:'Device editor',cp_tcon:'Text contrast: ◂ {0} ▸',cp_size:'Screen size: ◂ {0} ▸',cp_custsize:'Custom screen size…',d_easy:'Easy',d_normal:'Normal',d_hard:'Hard',cp_cursor:'Cursor: ◂ {0} ▸',cur_block:'Full block',cur_line:'Tall line',cur_under:'Underscore',m_over:'Typing over text',m_ins:'Inserting text',cp_selgap:'Gaps between selected lines: {0}',st_paste:'Pasted {0} words',st_recv:'Receiving text… {0} words',st_done:'Received {0} words',bat_quip:'The real thing will always have better battery life!',cp_actfile:'Current file: ◂ {0} ▸',cp_logo:'Logo: ◂ {0} ▸',af_outline:'Outline',af_pressed:'Pressed',af_dot:'Dot',cp_bevels:'Bevels',cp_battery:'Battery',cp_kbdset:'Keyboard settings',cp_powset:'Power settings',cp_repeat:'Key repeat: {0}',cp_sticky:'Sticky keys: {0}',cp_sound:'Key sound: ◂ {0} ▸',snd_click:'Click',snd_soft:'Soft',snd_type:'Typewriter',snd_own:'Own file',cp_sndfile:'Choose sound file…',m_sticky:'Shift for next key',snd_bad:"Can't play that sound file",bat_charging:'Charging',bat_full:'Fully charged',bat_on:'On battery',bat_left:'About {0} left',bat_none:"Battery level isn't available here",sz_normal:'Normal',sz_custom:'Custom',sz_full:'Full screen',sz_land:'{0} landscape',cp_bcon:'Background contrast: ◂ {0} ▸',app_games:'Games',g_hdr:'Games  Esc or Backspace to exit',g_snake:'Snake',g_dino:'Dino Jump',g_words:'Same & Opposite',g_simon:'Simon Says',
   s_watch:'Watch: {0}',s_turn:'Your turn: {0}',s_good:'Well done!',s_was:'It was: {0}',
   g_ready:'{0}  ↵=start',g_paused:'{0}  paused, ↵=go',g_score:'{0}  {1}  best {2}',g_over:'Game over: {0}  ↵=again',
   w_syn:'Same as {0}?',w_ant:'Opposite of {0}?',w_right:'Right!',w_wrong:'No: {0}',w_done:'{0}/{1} right  best {2}  ↵=again',
@@ -775,24 +782,30 @@ function fitK(){mctx.font='100px '+faceCss();const m=mctx.measureText('ÉHgjy|')
 let rowsN=6;
 // the widest the device gets in a window (see --devmax), so full screen keeps the same text size
 const devMaxPx=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--devmax'))||880;
-function layout(){sizeLcd();const f=FONTS[S.font],r=screen.getBoundingClientRect();let rows=f.lines;
-  if(document.body.classList.contains('fs')||S.size!=='normal'){
+function layout(){sizeLcd();const f=FONTS[S.font],r=screen.getBoundingClientRect();let rows=f.lines,pctLh=0;
+  if(sizeByPct()&&!gridSize()){   // by percentage: 100% is the Standard (6-line) line height on the normal screen;
+    // the text is drawn at exactly that size times the percentage, and as many whole lines show as fit
+    const ratio=matchMedia('(max-width:600px)').matches?92/240:51/240,refW=isFs()?Math.min(r.width,devMaxPx()-44):bezelW()-16;
+    const std=!isFs()&&S.size==='normal'?r.height/6:Math.min(refW*ratio/6,48);
+    pctLh=Math.min(r.height,std*pctV()/100);rows=Math.max(1,Math.floor(r.height/pctLh+1e-6))}
+  else if(document.body.classList.contains('fs')||S.size!=='normal'){
     // full screen keeps the normal text size and shows more lines, instead of blowing the text up
     const ratio=matchMedia('(max-width:600px)').matches?92/240:51/240,refW=isFs()?Math.min(r.width,devMaxPx()-44):bezelW()-16,refLh=Math.min(refW*ratio/f.lines,48);
     rows=gridSize()?gridSize()[1]:Math.max(f.lines,Math.floor(r.height/refLh))}
   document.getElementById('splash').style.fontSize=Math.min(r.height*.32,r.width*.12)+'px';
-  rowsN=rows;lh=r.height/rows;if(typeof placeGame==='function')requestAnimationFrame(placeGame);fs=lh*fitK();maxW=r.width-1;
+  rowsN=rows;lh=pctLh||r.height/rows;if(typeof placeGame==='function')requestAnimationFrame(placeGame);fs=lh*fitK();maxW=r.width-1;
   const pxGrid=FACES[S.face].pixel;
   if(pxGrid){ // our pixel fonts are drawn on a 10-row grid: make each font pixel a whole number of screen pixels
     const dpr=window.devicePixelRatio||1,raw=lh*dpr/(pxGrid+1);
     // whole screen pixels from double size up; between single and double (dense screens like 80×25 on a laptop)
     // a fractional size, slightly soft but far more readable than dropping to single pixels
-    const unit=raw>=2?Math.floor(raw):Math.max(1,raw);fs=unit*pxGrid/dpr;
+    // (by percentage, every step should change the size, so the pixels scale freely there)
+    const unit=raw>=2&&!sizeByPct()?Math.floor(raw):Math.max(1,raw);fs=unit*pxGrid/dpr;
     const content=unit*(pxGrid+1)/dpr,ls=lineSp();
     // line spacing keeps the letters the same size and fits fewer lines, ls font pixels further apart
-    if(ls){rowsN=Math.max(1,Math.floor(r.height/(lh+ls*unit/dpr)));lh=r.height/rowsN}
+    if(ls){rowsN=Math.max(1,Math.floor(r.height/(lh+ls*unit/dpr)));lh=pctLh?lh+ls*unit/dpr:r.height/rowsN}
     lh=content+2*Math.floor((lh-content)*dpr/2)/dpr}
-  else if(lineSp()){rowsN=Math.max(1,Math.floor(r.height/(lh+lineSp()*fs/10)));lh=r.height/rowsN}
+  else if(lineSp()){rowsN=Math.max(1,Math.floor(r.height/(lh+lineSp()*fs/10)));lh=pctLh?lh+lineSp()*fs/10:r.height/rowsN}
   screen.style.fontFamily=faceCss();screen.style.fontVariationSettings=FACES[S.face].fvs||'normal';screen.style.setProperty('--lh',lh+'px');screen.style.fontSize=fs+'px';
   mctx.font=`${fs}px ${faceCss()}`;wcache=new Map();gcache=new Map();
   cellW=Math.max(W0('0'),W0('n'),W0('M')*.8);gapW=Math.max(1,fs*.1);render()}
@@ -874,7 +887,7 @@ function listRows(n,header,items,sel){const rows=[invRow(header)],vis=n-1;
 const menuRows=n=>listRows(n,t('applets_hdr'),applets().map(a=>t(a[0])),menuSel);
 
 function controlList(){const used=S.files.reduce((n,f)=>n+f.text.length,0),inUse=S.files.filter(f=>f.text.length).length;
-  return[{id:'font',label:t('cp_font',FACES[S.face].name,FONTS[S.font].lines)},
+  return[{id:'font',label:sizeByPct()?t('cp_fontpct',FACES[S.face].name,pctV()):t('cp_font',FACES[S.face].name,FONTS[S.font].lines)},
     {id:'device',step:1,label:t('cp_device',devTheme().name)},
     {id:'devpos',step:1,label:t('cp_pos',t(S.devFixed===true?'pos_fixed':'pos_free'))},
     {id:'place',step:1,label:t('cp_place',placeName())},
@@ -911,20 +924,25 @@ const controlRows=n=>listRows(n,t('cp_hdr'),controlItems(),ctrlSel);
 let devSel=0;
 const devList=()=>[{id:'screen',step:1,label:t('cp_screen',palettes()[S.palette].name)},{id:'paled',label:t('cp_paled')},
   {id:'size',step:1,label:t('cp_size',sizeName())},{id:'custsize',label:t('cp_custsize')},{id:'keycols',label:t('cp_keycols')},{id:'pwr',step:1,label:t('cp_pwr',pwrName())},{id:'bg',label:t('cp_bg')},
-  {id:'actfile',step:1,label:t('cp_actfile',t('af_'+(S.actFile||'pressed')))},{id:'bevels',label:t('cp_bevels')},{id:'css',label:t('cp_css')},...(DESK?[{id:'deskwin',step:1,label:t('cp_win',t(S.deskWin==='normal'?'win_norm':'win_dev'))}]:[])];
+  {id:'logo',step:1,label:t('cp_logo',logoCaps()?'PLAINWRITE':'plainwrite')},{id:'actfile',step:1,label:t('cp_actfile',t('af_'+(S.actFile||'pressed')))},{id:'bevels',label:t('cp_bevels')},{id:'css',label:t('cp_css')},...(DESK?[{id:'deskwin',step:1,label:t('cp_win',t(S.deskWin==='normal'?'win_norm':'win_dev'))}]:[])];
+// Logo: PLAINWRITE (default) or plainwrite
+const logoCaps=()=>S.logo!=='lower';
+function applyLogo(){document.body.classList.toggle('logo-caps',logoCaps())}
+function stepLogo(){S.logo=logoCaps()?'lower':'upper';save();applyLogo();render()}
 const ACT_FILE=['outline','pressed','dot'];
 function applyActFile(){document.body.classList.toggle('fk-pressed',(S.actFile||'pressed')==='pressed');document.body.classList.toggle('fk-dot',S.actFile==='dot')}
 function stepActFile(d){S.actFile=ACT_FILE[(ACT_FILE.indexOf(S.actFile||'pressed')+d+3)%3];save();applyActFile();render()}
 function devActivate(i){const it=devList()[i];if(!it)return;if(it.id==='custsize')return openSize();if(it.id==='paled')return openPaletteMaker();
   if(it.id==='size'){if(!isFs()&&S.size==='custom')return openSize();stepSize(1);return render()}
   if(it.id==='keycols')return openKc();if(it.id==='bg')return openBg();if(it.id==='css')return openCss();if(it.id==='bevels')return openBev();
-  if(it.id==='actfile')return stepActFile(1);if(it.id==='deskwin')return stepDeskWin();if(it.id==='pwr')return stepPower(1);setPalette(S.palette+1);render()}
+  if(it.id==='logo')return stepLogo();if(it.id==='actfile')return stepActFile(1);if(it.id==='deskwin')return stepDeskWin();if(it.id==='pwr')return stepPower(1);setPalette(S.palette+1);render()}
 function stepDeskWin(){S.deskWin=S.deskWin==='normal'?'device':'normal';save();syncDeskWin();layout();render()}
-function devStep(d){const it=devList()[devSel];if(it.id==='deskwin')return stepDeskWin();if(it.id==='pwr')return stepPower(d);if(it.id==='actfile')stepActFile(d);else if(it.id==='size')stepSize(d);else setPalette(S.palette+d);render()}
+function devStep(d){const it=devList()[devSel];if(it.id==='logo')return stepLogo();if(it.id==='deskwin')return stepDeskWin();if(it.id==='pwr')return stepPower(d);if(it.id==='actfile')stepActFile(d);else if(it.id==='size')stepSize(d);else setPalette(S.palette+d);render()}
 
 // Font screen. Enter on "Font" opens the list of fonts on its own screen (◂ ▸ still steps through them).
 function fontList(){const f=FACES[S.face];const L=[{id:'font',label:t('font_font',f.name+(f.missing?t('font_missing'):''))},
-    {id:'size',label:t('font_size',FONTS[S.font].lines)},
+    {id:'sizeby',label:t('font_sizeby',t(sizeByPct()?'sb_pct':'sb_lines'))},
+    {id:'size',label:sizeByPct()?t('font_pct',pctV()):t('font_size',FONTS[S.font].lines)},
     {id:'linesp',label:t('font_linesp',lineSp())},
     {id:'spacing',label:t('font_spacing',{auto:t(isMonoFace()?'sp_auto_mono':'sp_auto_prop'),mono:t('sp_mono'),prop:t('sp_prop')}[spacingMode()])},
     {id:'check',label:t('font_check')},{id:'import',label:t('font_import')}];
@@ -936,7 +954,7 @@ const lineSp=()=>Math.max(0,Math.min(4,S.lineSp|0));
 function stepLineSp(d){S.lineSp=(lineSp()+d+5)%5;save();layout();render()}
 function fontAct(id,d,enter){fontMsg='';
   if(id==='font'){if(enter)return openFontList();stepFace(d)}
-  else if(id==='size')cycleFont(d);else if(id==='linesp')stepLineSp(d);else if(id==='spacing')setSpacing(d);
+  else if(id==='sizeby')stepSizeBy();else if(id==='size')cycleFont(d);else if(id==='linesp')stepLineSp(d);else if(id==='spacing')setSpacing(d);
   else if(id==='check'){if(enter)openCheck()}else if(id==='import'){if(enter)pickFontFile()}else if(id==='remove'){if(enter)removeCustomFont()}}
 // the list of fonts that can show the current languages, each name written in its own font
 let flSel=0;
@@ -957,86 +975,86 @@ function fontRows(n){
   while(rows.length<n)rows.push('');
   return rows.slice(0,n)}
 
-const _qc7='AlphaSmartv108',D=s=>{if(!_qc7)return s;const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^_qc7.charCodeAt(i%_qc7.length);return new TextDecoder().decode(u)};
+const _qc7='AlphaSmartv110',D=s=>{if(!_qc7)return s;const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^_qc7.charCodeAt(i%_qc7.length);return new TextDecoder().decode(u)};
 
 function _q3(v,r){const n=+r,q=v.replace(/\s/g,D(''));
-  if(q===D('d0ZJ')||q===D('d6/nUQ=='))return D('YUxYXFNzBA9SFhdCVRhwX1k=');
-  if(n===42)return D('YUxYChQnTRYaFQIRR1kyTAQABHMcFBcHAlhfVn5F');
-  if(n===0.7734||n===5318008||n===58008||n===7734)return D('YUxYHBQhA0EfEVZEQEsoCBVIBTwaD1s=');
+  if(q===D('d0ZJ')||q===D('d6/nUQ=='))return D('YUxYXFNzBA9SFhdCVBBwX1k=');
+  if(n===42)return D('YUxYChQnTRYaFQIRRlEyTAQABHMcFBcHAlheXn5F');
+  if(n===0.7734||n===5318008||n===58008||n===7734)return D('YUxYHBQhA0EfEVZEQUMoCBVIBTwaD1s=');
   if(n===Infinity||n===-Infinity||/\/0(?![.\d])/.test(q))return D('YUxYBggwCEEGBg8Y');
   if(n===80085)return D('YUxYDxM8GkEHBF8=');return D('')}
-const _qa=[[D('ORUKEhg='),D('DwMEAAg9CkEaFQZBVVYyQg==')],[D('MQAFDwk='),D('AEwYBw0/AhZSAhlYU11hHxEREnNPMR4BEVkSFg==')],
-  [D('NQQVSBAmBAIZVBRDX08vTBYHGXMHFB8EBRFfTiQeUBwJNk0NEw4PEVRXJg=='),D('BBoVGhhzAQQGABNDEEgzCQMNDydNABwQVlJfSjMJExxP')],
-  [D('IAAcSBY8HwpSFRhVEFYuTAAEACpNDBMfE0IQUiAPG0gAcwkUHhhWU19B'),D('CQ0GDUEqAhRSAB5eRV8pGFAJAzwYFVIVVllfVCgIERFe')],
-  [D('KQkcBA5zGg4AGBI='),D('CQkcBA5/TREAGxFDUVUsCQJG')],[D('LhwVBkEnBQRSBBlVEFogFVAMDjwfEg=='),D('CEsdSAA1HwAbEFZ4EFsgAlccQTcCQQYcF0Ue')],
-  [D('KBhQHwAgTQBSEBdDWxggAhRIEicCEx8NVl9ZXykY'),D('AwMcDEEwBQ4bFxMf')],[D('LQMCDQxzBBEBARs='),D('Fh4ZHARzHg4fEQJZWVYmTAINAD9M')],
-  [D('IAIUSA88GkEUGwQRQ1csCQQACD0KQREbG0FcXTUJHBFBNwQHFBEEVF5M'),D('CQMADQcmAQ0LVBheRBgSHBEFQScFCAFUAlhdXW8=')],[D('LQMUG0E8C0EXGRlfVQ=='),D('DSMxLDISIC48MS8QERk=')],
-  [D('KgARCRUmTQMTBhdVURgvBRscDg=='),D('Ah4ZBgY2Qw==')],
-  [D('LwkGDRNzCg4cGhcRV1E3CVARDiZNFAI='),D('DwMESBU7BBJSFRFQWVZvQl4=')],[D('LQMfA0EyGUEGHB9CEEgpAwQHBiEMERo='),D('DwMESBU7BBJSFRFQWVZvQl4=')],
-  [D('IAAcSBg8GBNSFhdCVRggHhVIAzYBDhwTVkVfGDQf'),D('DAMGDUF0Nyg1U1gRdlczTBcaBDIZQRgBBUVZWyRC')],[D('IAAcSBg8GEEQFQVUEFkzCVAKBD8CDxVUAl4QTTI='),D('DAMGDUF0Nyg1U1gRdlczTBcaBDIZQRgBBUVZWyRC')],
-  [D('NQMfA0EyA0ETBgReRxgoAlAcCTZNChwREw=='),D('DwMESBU7BBJSFRFQWVZvQl4=')],[D('KgMeEUFhXVBA'),D('DwMESBU7BBJSFRFQWVZvQl4=')],[D('IgQFBgYmHg=='),D('DwMESBU7BBJSFRFQWVZvQl4=')],[D('Mg0ZDEEwDA0fGA8='),D('Ag0cBQ0qUg==')],[D('NQQVSAw6HhIbGBMRW1YuGwNIFjsIExdUH0UQUTI='),D('FQQVSAI8HRgCFQVFURgqAh8fEnMaCRcGExFZTGEFA0gAJ00AHhhWRVlVJB9e')],[D('NRkCCg5zCA8RFRREXFk1AwI='),D('EgMFBgUgTQ0XEx9FHhgSBBkYQToZTw==')],[D('IwkVBkE1DBNSEQBUXhggH1AMBDAEBRcQ'),D('AgMFBAVzFA4HVBNHVVZhDQNIBTYOCBYREhFEV2EBEQMEcwAOABFWQlVWMglP')],
-  [D('KB9QHAk2TQ4cEVZBWV0iCVAaBDIB'),D('FSQ1SC4dKEEiPTNydRgIP1A6JBIhQFNV')],[D('NQQVSA49CEECHRNSVRgoH1AaBDIB'),D('FSQ1SC4dKEEiPTNydRgIP1A6JBIhQFNV')],[D('JgMcSAV9TRMdExND'),D('FSQ1SC4dKEEiPTNydRgIP1A6JBIhQFNV')],[D('NgkRBBU7QUEUFRtUHBgxAwcNEw=='),D('FSQ1SC4dKEEiPTNydRgIP1A6JBIhQFNV')],[D('LRkbDU1zBEETGVZIX00zTBYJFTsIEw=='),D('DwMfBw48Ag5T')],[D('LwNcSAhzDAxSDRlEQhgnDQQABCE='),D('DwMfBw48Ag5T')],[D('LA0JSBU7CEEUGwRSVRgjCVAfCCcFQQsbAw=='),D('AAIUSAA/Hg5SAx9FWBg4AwVG')],[D('LQUGDUE/Ag8VVBdfVBgxHh8bETYf'),D('EQkRCwRzDA8WVBpeXl9hABkOBH0=')],[D('MwkDARInDA8REVZYQxgnGQQBDTY='),D('GAMFSBY6AQ1SFhMRUUsyBR0BDTIZBBZa')],[D('IwkRBUE+CEEHBFoRQ1suGAQR'),D('BAIVGgY6HggcE1g=')],[D('IwkRBUE+CEEHBFZCU1c1GAk='),D('BAIVGgY6HggcE1g=')],[D('OAMFSBI7DA0eVBheRBgxDQMb'),D('BwAJREEqAhRSEhleXEtg')],[D('KBhXG0E3DA8VEQReRUthGB9IBjxNAB4bGFQ='),D('FQ0bDUEnBQgBVQ==')],[D('KBgDSAUyAwYXBhlEQxg1A1APDnMMDR0aEw=='),D('FQ0bDUEnBQgBVQ==')],[D('MR4RARI2TRUaEVZCRVY='),D('HTckNU4=')],[D('Ng0CSA82GwQAVBVZUVYmCQM='),D('Fg0CRkEEDBNSGhNHVUphDxgJDzQIElw=')],[D('NQQVSAA9HhYXBlZFXxgtBRYNTXMZCRdUA19ZTiQeAw1BMgMFUhEAVEJBNQQZBgY='),D('dV5e')],[D('MhkUB0E+DAoXVBtUEFlhHxEGBSQEAho='),D('DgcREU8=')],[D('MwFQRRM1TU4='),D('DwUTDUEnHxhc')],[D('LgERDUEkDEEfGwMRQ1AoAhQNCCEY'),D('Dy0+IV5y')],[D('JABQGBIqTQodGhFDX1c='),D('FQQVSC4hCgAcHQxQRFEuAlABEnMaAAYXHlheX28=')],[D('JABQGBIqTQIdGhFDX1c='),D('FQQVSC4hCgAcHQxQRFEuAlABEnMaAAYXHlheX28=')],[D('NRkEHRMm'),D('FRkEHRMmEw==')],[D('Kg0dDQkyAAQaFQ=='),D('CS0xKSASLCAzVQ==')],[D('MQAFG0EmARUAFQ=='),D('ESAlO0EGITUgNVcQEQ==')],[D('JQ0EHAQxDBgd'),D('AwkcAQQlCEEbAFc=')],
-  [D('KBhXG0E8GwQAVE8BAAg='),D('DwMESBU7BBJSFRFQWVZvQl4=')],[D('KBgDSA4lCBNSTUYBAA=='),D('DwMESBU7BBJSFRFQWVZvQl4=')],
-  [D('NQQVSAIyBgRSHQURURgtBRU='),D('DwMESBU7BBJSFRFQWVZvQl4=')],[D('JQNQCUExDBMAERoRQlctAA=='),D('DwMESBU7BBJSFRFQWVZvQl4=')],[D('MR4VGxJzC0EGG1ZBUUFhHhUbETYOFQE='),D('DwMESBU7BBJSFRFQWVZvQl4=')],
-[D('IgUCBg4='),D('FQQVSBInHw4cExNCRBk=')],[D('NQQVSAUyFEEGHBMRXU0yBRNIBToIBQ=='),null]];
+const _qa=[[D('ORUKEhg='),D('DwMEAAg9CkEaFQZBVF4yQg==')],[D('MQAFDwk='),D('AEwYBw0/AhZSAhlYUlVhHxEREnNPMR4BEVkTHg==')],
+  [D('NQQVSBAmBAIZVBRDXkcvTBYHGXMHFB8EBRFeRiQeUBwJNk0NEw4PEVVfJg=='),D('BBoVGhhzAQQGABNDEUAzCQMNDydNABwQVlJeQjMJExxP')],
+  [D('IAAcSBY8HwpSFRhVEV4uTAAEACpNDBMfE0IRWiAPG0gAcwkUHhhWU15J'),D('CQ0GDUEqAhRSAB5eRFcpGFAJAzwYFVIVVlleXCgIERFe')],
+  [D('KQkcBA5zGg4AGBI='),D('CQkcBA5/TREAGxFDUF0sCQJG')],[D('LhwVBkEnBQRSBBlVEVIgFVAMDjwfEg=='),D('CEsdSAA1HwAbEFZ4EVMgAlccQTcCQQYcF0Uf')],
+  [D('KBhQHwAgTQBSEBdDWhAgAhRIEicCEx8NVl9YVykY'),D('AwMcDEEwBQ4bFxMf')],[D('LQMCDQxzBBEBARs='),D('Fh4ZHARzHg4fEQJZWF4mTAINAD9M')],
+  [D('IAIUSA88GkEUGwQRQl8sCQQACD0KQREbG0FdVTUJHBFBNwQHFBEEVF9E'),D('CQMADQcmAQ0LVBheRRASHBEFQScFCAFUAlhcVW8=')],[D('LQMUG0E8C0EXGRlfVA=='),D('DSMxLDISIC48MS8QEBE=')],
+  [D('KgARCRUmTQMTBhdVUBAvBRscDg=='),D('Ah4ZBgY2Qw==')],
+  [D('LwkGDRNzCg4cGhcRVlk3CVARDiZNFAI='),D('DwMESBU7BBJSFRFQWF5vQl4=')],[D('LQMfA0EyGUEGHB9CEUApAwQHBiEMERo='),D('DwMESBU7BBJSFRFQWF5vQl4=')],
+  [D('IAAcSBg8GBNSFhdCVBAgHhVIAzYBDhwTVkVeEDQf'),D('DAMGDUF0Nyg1U1gRd18zTBcaBDIZQRgBBUVYUyRC')],[D('IAAcSBg8GEEQFQVUEVEzCVAKBD8CDxVUAl4RRTI='),D('DAMGDUF0Nyg1U1gRd18zTBcaBDIZQRgBBUVYUyRC')],
+  [D('NQMfA0EyA0ETBgReRhAoAlAcCTZNChwREw=='),D('DwMESBU7BBJSFRFQWF5vQl4=')],[D('KgMeEUFhXVBA'),D('DwMESBU7BBJSFRFQWF5vQl4=')],[D('IgQFBgYmHg=='),D('DwMESBU7BBJSFRFQWF5vQl4=')],[D('Mg0ZDEEwDA0fGA8='),D('Ag0cBQ0qUg==')],[D('NQQVSAw6HhIbGBMRWl4uGwNIFjsIExdUH0URWTI='),D('FQQVSAI8HRgCFQVFUBAqAh8fEnMaCRcGExFYRGEFA0gAJ00AHhhWRVhdJB9e')],[D('NRkCCg5zCA8RFRREXVE1AwI='),D('EgMFBgUgTQ0XEx9FHxASBBkYQToZTw==')],[D('IwkVBkE1DBNSEQBUXxAgH1AMBDAEBRcQ'),D('AgMFBAVzFA4HVBNHVF5hDQNIBTYOCBYREhFFX2EBEQMEcwAOABFWQlReMglP')],
+  [D('KB9QHAk2TQ4cEVZBWFUiCVAaBDIB'),D('FSQ1SC4dKEEiPTNydBAIP1A6JBIhQFNV')],[D('NQQVSA49CEECHRNSVBAoH1AaBDIB'),D('FSQ1SC4dKEEiPTNydBAIP1A6JBIhQFNV')],[D('JgMcSAV9TRMdExND'),D('FSQ1SC4dKEEiPTNydBAIP1A6JBIhQFNV')],[D('NgkRBBU7QUEUFRtUHRAxAwcNEw=='),D('FSQ1SC4dKEEiPTNydBAIP1A6JBIhQFNV')],[D('LRkbDU1zBEETGVZIXkUzTBYJFTsIEw=='),D('DwMfBw48Ag5T')],[D('LwNcSAhzDAxSDRlEQxAnDQQABCE='),D('DwMfBw48Ag5T')],[D('LA0JSBU7CEEUGwRSVBAjCVAfCCcFQQsbAw=='),D('AAIUSAA/Hg5SAx9FWRA4AwVG')],[D('LQUGDUE/Ag8VVBdfVRAxHh8bETYf'),D('EQkRCwRzDA8WVBpeX1dhABkOBH0=')],[D('MwkDARInDA8REVZYQhAnGQQBDTY='),D('GAMFSBY6AQ1SFhMRUEMyBR0BDTIZBBZa')],[D('IwkRBUE+CEEHBFoRQlMuGAQR'),D('BAIVGgY6HggcE1g=')],[D('IwkRBUE+CEEHBFZCUl81GAk='),D('BAIVGgY6HggcE1g=')],[D('OAMFSBI7DA0eVBheRRAxDQMb'),D('BwAJREEqAhRSEhleXUNg')],[D('KBhXG0E3DA8VEQReRENhGB9IBjxNAB4bGFQ='),D('FQ0bDUEnBQgBVQ==')],[D('KBgDSAUyAwYXBhlEQhA1A1APDnMMDR0aEw=='),D('FQ0bDUEnBQgBVQ==')],[D('MR4RARI2TRUaEVZCRF4='),D('HTckNU4=')],[D('Ng0CSA82GwQAVBVZUF4mCQM='),D('Fg0CRkEEDBNSGhNHVEJhDxgJDzQIElw=')],[D('NQQVSAA9HhYXBlZFXhAtBRYNTXMZCRdUA19YRiQeAw1BMgMFUhEAVENJNQQZBgY='),D('dV5e')],[D('MhkUB0E+DAoXVBtUEVFhHxEGBSQEAho='),D('DgcREU8=')],[D('MwFQRRM1TU4='),D('DwUTDUEnHxhc')],[D('LgERDUEkDEEfGwMRQlgoAhQNCCEY'),D('Dy0+IV5y')],[D('JABQGBIqTQodGhFDXl8='),D('FQQVSC4hCgAcHQxQRVkuAlABEnMaAAYXHlhfV28=')],[D('JABQGBIqTQIdGhFDXl8='),D('FQQVSC4hCgAcHQxQRVkuAlABEnMaAAYXHlhfV28=')],[D('NRkEHRMm'),D('FRkEHRMmEw==')],[D('Kg0dDQkyAAQaFQ=='),D('CS0xKSASLCAzVQ==')],[D('MQAFG0EmARUAFQ=='),D('ESAlO0EGITUgNVcQEA==')],[D('JQ0EHAQxDBgd'),D('AwkcAQQlCEEbAFc=')],
+  [D('KBhXG0E8GwQAVE8BAQA='),D('DwMESBU7BBJSFRFQWF5vQl4=')],[D('KBgDSA4lCBNSTUYBAQ=='),D('DwMESBU7BBJSFRFQWF5vQl4=')],
+  [D('NQQVSAIyBgRSHQURUBAtBRU='),D('DwMESBU7BBJSFRFQWF5vQl4=')],[D('JQNQCUExDBMAERoRQ18tAA=='),D('DwMESBU7BBJSFRFQWF5vQl4=')],[D('MR4VGxJzC0EGG1ZBUElhHhUbETYOFQE='),D('DwMESBU7BBJSFRFQWF5vQl4=')],
+[D('IgUCBg4='),D('FQQVSBInHw4cExNCRRE=')],[D('NQQVSAUyFEEGHBMRXEUyBRNIBToIBQ=='),null]];
 function _q11(){const d=new Date(1959,1,3),l=S.lang||D('JAI=');
-  if(l===D('JAI=')||l===D('JAJdKyA=')||l===D('JAJdOCk='))return D('BwkSGhQyHxhSR1oRAQF0VV4=');if(l.indexOf(D('JAI='))===0)return D('ckw2DQMhGAAADVYACQ14Qg==');
-  try{return new Intl.DateTimeFormat(l,{year:D('LxkdDRM6Dg=='),month:D('LQMeDw=='),day:D('LxkdDRM6Dg==')}).format(d)+D('bw==')}catch(e){return D('ckw2DQMhGAAADVYACQ14Qg==')}}
+  if(l===D('JAI=')||l===D('JAJdKyA=')||l===D('JAJdOCk='))return D('BwkSGhQyHxhSR1oRAAl0VV4=');if(l.indexOf(D('JAI='))===0)return D('ckw2DQMhGAAADVYACAV4Qg==');
+  try{return new Intl.DateTimeFormat(l,{year:D('LxkdDRM6Dg=='),month:D('LQMeDw=='),day:D('LxkdDRM6Dg==')}).format(d)+D('bw==')}catch(e){return D('ckw2DQMhGAAADVYACAV4Qg==')}}
 const _q18=[ // generated by namehash.py
-  [13,2783779346,D('azsVBgUqTSITBhpeQxY=')],
-  [12,3634732164,D('az8fGAk6CEElHRpCX1ZtTBMHTDoDFxcaAl5CGC4KUBwJNk0gIDlWUlhRMUI=')]];
+  [13,2783779346,D('azsVBgUqTSITBhpeQh4=')],
+  [12,3634732164,D('az8fGAk6CEElHRpCXl5tTBMHTDoDFxcaAl5DEC4KUBwJNk0gIDlWUllZMUI=')]];
 const _q6c=s=>{let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x};
-const _q73=D('AEEqCUwpruFft+DyqBWC2rPQTJDSpfJZs44='),_q7a=ch=>!!ch&&new RegExp(D('Gg==')+_q73+D('HA==')).test(ch);
-const _q1f=new RegExp(D('H0QkAAQvLB0zGgpwXlw9LgUcHRwfHSEbCmVYXS8QJwAEPREoFAg5WUxwKBA4DRgvJQQeGBlNdF0gHgwlGC8iFAAIL15FSj0kGRsdGwgTDiAeVFlKPSUEGx0aETYXCC9eRUQJCQw7CTYRNRoRD015TD04GAESLzkJEwAKfVlMNQAVFCw6HhIOOQRCTHUzED0bHRcfHSEdBE18WSUVDCQOIQkdIRUfX0REEhgMOBM6AwIXBwVNYEooAhMNHQIYBBcaCnpZViYQJA0NPxEgAR8KfV9OJBA8AQo2ESwXEQJNZ1E1BAw/CCcFDgcACndfSj0qAgcMLzkODjUCTXlWPSMeFCMqES4UCD9CTG8gHwwmDicRLx0IL1RDEWU='));
+const _q73=D('AEEqCUwpruFft+DyqR2C2rPQTJDSpfJZs44='),_q7a=ch=>!!ch&&new RegExp(D('Gg==')+_q73+D('HA==')).test(ch);
+const _q1f=new RegExp(D('H0QkAAQvLB0zGgpwX1Q9LgUcHRwfHSEbCmVZVS8QJwAEPREoFAg5WU14KBA4DRgvJQQeGBlNdVUgHgwlGC8iFAAIL15EQj0kGRsdGwgTDiAeVFhCPSUEGx0aETYXCC9eREwJCQw7CTYRNRoRD014RD04GAESLzkJEwAKfVhENQAVFCw6HhIOOQRCTX0zED0bHRcfHSEdBE19USUVDCQOIQkdIRUfX0VMEhgMOBM6AwIXBwVNYUIoAhMNHQIYBBcaCnpYXiYQJA0NPxEgAR8KfV5GJBA8AQo2ESwXEQJNZlk1BAw/CCcFDgcACndeQj0qAgcMLzkODjUCTXhePSMeFCMqES4UCD9CTWcgHwwmDicRLx0IL1RCGWU='));
 function _q26(raw){
-  if(new RegExp(D('aTIMMz8=')+_q73+D('HEUDCQomHwAuB11GUUoySA=='),D('KA==')).test(raw))return D('FgkZGgVzGgALVAJeEEsxCRwEQRQMDRMMDxF2SoLIBQQEOgNBKwEYUB4=');
-  if(new RegExp(D('aTIMMz8=')+_q73+D('HEUDCQomHwAuB11FUVEyCR5M'),D('KA==')).test(raw))return D('FgkZGgVzGgALVAJeEEsxCRwEQRQEDxUVVn5aVzRBAwkMMk0lFxoFVERLNEwpHQ8yQw==');
+  if(new RegExp(D('aTIMMz8=')+_q73+D('HEUDCQomHwAuB11GUEIySA=='),D('KA==')).test(raw))return D('FgkZGgVzGgALVAJeEUMxCRwEQRQMDRMMDxF3QoLIBQQEOgNBKwEYUB8=');
+  if(new RegExp(D('aTIMMz8=')+_q73+D('HEUDCQomHwAuB11FUFkyCR5M'),D('KA==')).test(raw))return D('FgkZGgVzGgALVAJeEUMxCRwEQRQEDxUVVn5bXzRBAwkMMk0lFxoFVEVDNEwpHQ8yQw==');
   const end=raw.slice(-1);if(!end||_q7a(end))return null;const s=raw.slice(0,-1);
-  let m=new RegExp(D('aTIMMz8=')+_q73+D('HEVYOwA4GBMTCCVwe20TLVk0EnhFOg==')+_q73+D('HEdZTA==')).exec(s);
-  if(m&&new RegExp(D('H0QHCRMgERUTHQVUXhFl'),D('KA==')).test(m[3]))return null;
-  if(!m){if(end===D('YQ==')||end===D('SA=='))return null;m=new RegExp(D('aTIMMz8=')+_q73+D('HEVYOwA4GBMTCCVwe20TLVlM')).exec(s);if(!m)return null}
+  let m=new RegExp(D('aTIMMz8=')+_q73+D('HEVYOwA4GBMTCCVwemUTLVk0EnhFOg==')+_q73+D('HEdZTA==')).exec(s);
+  if(m&&new RegExp(D('H0QHCRMgERUTHQVUXxll'),D('KA==')).test(m[3]))return null;
+  if(!m){if(end===D('YQ==')||end===D('SA=='))return null;m=new RegExp(D('aTIMMz8=')+_q73+D('HEVYOwA4GBMTCCVwemUTLVlM')).exec(s);if(!m)return null}
   const before=s.slice(0,m.index+m[1].length),prev=new RegExp(D('aTIMMz8=')+_q73+D('ZkEtQUkI')+_q73+D('HDdXRQ==')+_q73+D('HEZZNBJ4SQ==')).exec(before);
-  if(prev&&new RegExp(D('HzcxRTuQ7Uyx4rWpHfvfqPBFpO4wOhNZDPKvFYLas9BMkNKl81mzjxcVHEdU')).test(prev[2])&&!_q1f.test(prev[2]))return null;
-  return D('FgQZCwlzPgAZAQRQDw==')}
-const _q2d=new RegExp(D('aQcRHAgjGA8TGgpaUUwoHAUGBCECHRkfHRFeX2EBFwlBMgMAGVQYVhBaIBURBh0yAwAZVBhWEFogFREGHTgMFRMVBRwPTCANAwkPLwYAFRUaUF5fbFMXCQ0yAwYTGgpTX1YoChELCDwRBB8dGlhfGCsNEwEPJwIdFQYTVl9KKA1QDARzBwQBAQVNQE0mDRRIDTIaCBwIFFBcUS8YER8AOBESBwQEVF1XPRgVAgQhAhIOBB5YXFExHBkGBHMfBAQbGkREUS4CDAAIPgwGAR0dUF5EMwkSBw0mHhgdGgpCWV8gG1k='),D('KA=='));
+  if(prev&&new RegExp(D('HzcxRTuQ7Uyx4rWpHPPfqPBFpO4wOhNZDPKuHYLas9BMkNKl81mzjxYdHEdU')).test(prev[2])&&!_q1f.test(prev[2]))return null;
+  return D('FgQZCwlzPgAZAQRQDg==')}
+const _q2d=new RegExp(D('aQcRHAgjGA8TGgpaUEQoHAUGBCECHRkfHRFfV2EBFwlBMgMAGVQYVhFSIBURBh0yAwAZVBhWEVIgFREGHTgMFRMVBRwORCANAwkPLwYAFRUaUF9XbFMXCQ0yAwYTGgpTXl4oChELCDwRBB8dGlheECsNEwEPJwIdFQYTVl5CKA1QDARzBwQBAQVNQUUmDRRIDTIaCBwIFFBdWS8YER8AOBESBwQEVFxfPRgVAgQhAhIOBB5YXVkxHBkGBHMfBAQbGkRFWS4CDAAIPgwGAR0dUF9MMwkSBw0mHhgdGgpCWFcgG1k='),D('KA=='));
 let _q34=false;
 function _q3b(c){const v=ta.value,end=v[c-1];if(!end||_q7a(end))return null;
   if(v.slice(Math.max(0,c-4),c-1)===D('Cic7')&&!_q7a(v[c-5])){if(_q2d.test(v.slice(Math.max(0,c-3000),c-4)))return null;_q34=true;return D('FgQZCwlzJio5Sw==')}
   if(_q34){const m=new RegExp(D('aQ==')+_q2d.source+D('aEg='),D('KA==')).exec(v.slice(Math.max(0,c-40),c-1));
-    if(m&&!_q7a(v[c-1-m[1].length-1])){_q34=false;return D('FQQRBgpzCg4dEBhUQ0tv')}}
+    if(m&&!_q7a(v[c-1-m[1].length-1])){_q34=false;return D('FQQRBgpzCg4dEBhUQkNv')}}
   return null}
-const _q42=[[D('EgMFHAk2Hw9SJh5eVF0yBRE='),D('GwUdCgAxGgQ=')],[D('DwMCHAk2Hw9SJh5eVF0yBRE='),D('Gw0dCggy')],[D('EwQfDAQgBAA='),D('GwUdCgAxGgQ=')],[D('DxURGwA/DA8W'),D('DA0cCRY6')],
+const _q42=[[D('EgMFHAk2Hw9SJh5eVVUyBRE='),D('GwUdCgAxGgQ=')],[D('DwMCHAk2Hw9SJh5eVVUyBRE='),D('Gw0dCggy')],[D('EwQfDAQgBAA='),D('GwUdCgAxGgQ=')],[D('DxURGwA/DA8W'),D('DA0cCRY6')],
   [D('AwkTABQyAwAeFRhV'),D('AwMEGxYyAwA=')],[D('Aw0DHRU8AQAcEA=='),D('DQkDBxU7Ag==')],[D('EhsREgg/DA8W'),D('BB8HCRU6Awg=')],[D('FQ0eDwA9FAgZFQ=='),D('FQ0eEgA9BAA=')],[D('BQ0YBww2FA=='),D('AwkeAQ8=')],
   [D('FBwADRNzOw4eABc='),D('AxkCAwg9DEE0FQVe')],[D('Gw0ZGgQ='),D('BT5QKw49Cg4=')],[D('AA4JGxI6AwgT'),D('BBgYAQ4jBAA=')],[D('AgkJBA49'),D('Eh4ZSC0yAwoT')],[D('AxkCBQA='),D('DBURBgwyHw==')],
-  [D('EgURBQ=='),D('FQQRAQ0yAwU=')],[D('EQkCGwgy'),D('CB4RBg==')],[D('Cg0dGBQwBQQT'),D('Ag0dCg43BAA=')],[D('BA0DHEEDDAobBwJQXg=='),D('Aw0eDw0yCQQBHA==')],[D('BRkECwlzKAABAFZ4XlwoCQM='),D('CAIUBw82HggT')],
-  [D('DA0cCRgy'),D('DA0cCRggBAA=')],[D('EQMCHBQ0GAQBEVZlWVUuHg=='),D('FQUdBxN+IQQBABM=')],[D('BA0DHEEHBAwdBg=='),D('FQUdBxN+IQQBABM=')],[D('DwkHSCk2DxMbEBNC'),D('Fw0eHQAnGA==')],
-  [D('BAAcAQI2TSgBGBdfVEs='),D('FRkGCQ0m')],[D('FgkDHAQhA0EhFRteUQ=='),D('Eg0dBwA=')],[D('EQAVCRIyAxVSPQVdUVYl'),D('Dw0FGhQ=')],[D('Ax4ZHAggBUE6GxhVRUogHw=='),D('AwkcARs2')],
-  [D('Ax4ZHAggBUE1AR9QXlk='),D('BhkJCQ8y')],[D('BRkECwlzKhQbFRhQ'),D('EhkCAQ8yAAQ=')],
-  [D('BA0DHEEUCBMfFRhI'),D('BgkCBQA9FA==')],[D('FgkDHEEUCBMfFRhI'),D('BgkCBQA9FA==')],[D('CBofGhhzLg4TBwI='),D('Aq/EHARzCUY7AhlYQl0=')],[D('Ag0ADUEFCBMWEQ=='),D('Ag0SB0EFCBMWEQ==')]];
+  [D('EgURBQ=='),D('FQQRAQ0yAwU=')],[D('EQkCGwgy'),D('CB4RBg==')],[D('Cg0dGBQwBQQT'),D('Ag0dCg43BAA=')],[D('BA0DHEEDDAobBwJQXw=='),D('Aw0eDw0yCQQBHA==')],[D('BRkECwlzKAABAFZ4X1QoCQM='),D('CAIUBw82HggT')],
+  [D('DA0cCRgy'),D('DA0cCRggBAA=')],[D('EQMCHBQ0GAQBEVZlWF0uHg=='),D('FQUdBxN+IQQBABM=')],[D('BA0DHEEHBAwdBg=='),D('FQUdBxN+IQQBABM=')],[D('DwkHSCk2DxMbEBNC'),D('Fw0eHQAnGA==')],
+  [D('BAAcAQI2TSgBGBdfVUM='),D('FRkGCQ0m')],[D('FgkDHAQhA0EhFRteUA=='),D('Eg0dBwA=')],[D('EQAVCRIyAxVSPQVdUF4l'),D('Dw0FGhQ=')],[D('Ax4ZHAggBUE6GxhVREIgHw=='),D('AwkcARs2')],
+  [D('Ax4ZHAggBUE1AR9QX1E='),D('BhkJCQ8y')],[D('BRkECwlzKhQbFRhQ'),D('EhkCAQ8yAAQ=')],
+  [D('BA0DHEEUCBMfFRhI'),D('BgkCBQA9FA==')],[D('FgkDHEEUCBMfFRhI'),D('BgkCBQA9FA==')],[D('CBofGhhzLg4TBwI='),D('Aq/EHARzCUY7AhlYQ1U=')],[D('Ag0ADUEFCBMWEQ=='),D('Ag0SB0EFCBMWEQ==')]];
 const _q81=[[D('KwkSNw=='),()=>lcd.classList.toggle(D('JxRB'))],[D('JQUeBgQhDw4cEQ=='),()=>screen.classList.toggle(D('JxRC'))],[D('Jh4FBQw='),()=>screen.classList.toggle(D('JxRC'))]];
 function _q88(){const l=splashEl.querySelector(D('bwAfDw4='));if(l)l.lastChild.textContent=Math.random()<1e-4?D('NgUCHAQ='):D('Nh4ZHAQ=')}
 const _q8f=(words,chars)=>words>=100000||chars>=1000000?D('Ix4FAA=='):null;
-const _q96=[D('KQ0eDBIjHwgcEw=='),D('LA0XAQJzDgAC'),D('IhUSAQo8'),D('KQUAHA4j'),D('Mg4RARUgAg=='),D('JAITCRMnDA=='),D('JgkfCwgnBAQB'),D('IwMeEggxGAUWDQ=='),D('IwMeEghzDxQWEA8='),D('LAUTGg4gAgcGVBReUg=='),D('LwkEGwIyHQRSGhdHWV8gGB8a'),D('IgMdGBQgCBMEEQ=='),D('NgUeCQwj'),D('LAUeAQU6HgI='),D('LQ0DDRM3BBIR'),D('OwUASAUhBBcX'),D('KAMdDQYy'),D('MR4fDAg0FEEdGhpYXl0='),D('NQ0dCQY8GQIaHQ=='),D('Jg0dDU8wAgw='),D('NwUCHBQyAUEQGw8='),D('MQ9QGxE2DAoXBg=='),D('MgMFBgUxAQABABND'),D('MgMFBgVzDw0TBwJUQg=='),D('NRkCCg5zHQABFxdd'),D('NgMCDBInDBM='),D('NgMCDBE2HwcXFwI='),D('LQMEHRJzXExAWUU='),D('LQMEHRJzAw4GEQU='),D('MwkRBBE/DBgXBg=='),D('Lw0AGxU2Hw=='),D('LQUdDRY6HwQ='),D('Kg0KCQA='),D('KA8B'),D('IAAECRc6HhUT'),D('IB8bSAs2CBcXBw==')];
+const _q96=[D('KQ0eDBIjHwgcEw=='),D('LA0XAQJzDgAC'),D('IhUSAQo8'),D('KQUAHA4j'),D('Mg4RARUgAg=='),D('JAITCRMnDA=='),D('JgkfCwgnBAQB'),D('IwMeEggxGAUWDQ=='),D('IwMeEghzDxQWEA8='),D('LAUTGg4gAgcGVBReUw=='),D('LwkEGwIyHQRSGhdHWFcgGB8a'),D('IgMdGBQgCBMEEQ=='),D('NgUeCQwj'),D('LAUeAQU6HgI='),D('LQ0DDRM3BBIR'),D('OwUASAUhBBcX'),D('KAMdDQYy'),D('MR4fDAg0FEEdGhpYX1U='),D('NQ0dCQY8GQIaHQ=='),D('Jg0dDU8wAgw='),D('NwUCHBQyAUEQGw8='),D('MQ9QGxE2DAoXBg=='),D('MgMFBgUxAQABABND'),D('MgMFBgVzDw0TBwJUQw=='),D('NRkCCg5zHQABFxdd'),D('NgMCDBInDBM='),D('NgMCDBE2HwcXFwI='),D('LQMEHRJzXExAWUU='),D('LQMEHRJzAw4GEQU='),D('MwkRBBE/DBgXBg=='),D('Lw0AGxU2Hw=='),D('LQUdDRY6HwQ='),D('Kg0KCQA='),D('KA8B'),D('IAAECRc6HhUT'),D('IB8bSAs2CBcXBw==')];
 const _qa4=[D('NQURBgA9AAQc'),D('NQURBkYyAwwXGg=='),D('NQ0eA0E+DA8='),D('KxkeDUFnQUFDTU4I'),D('KxkeDUFnTVBLTE8='),D('dUwaHQ82TVBLTE8=')];
-const _qab=[[D('JgMCAQ0/DEEFFQRXUUok'),D('AARQEQQgQUFBREYRU1cvChkaDDYJQREbBkhAWTIYERtP')],[D('NgQRHEEqAhRVBhMRQl0nCQIaCD0KQQYbVlBDGC0FHh0Z'),D('CEsUSAsmHhVSGB9aVRg1A1ABDycIExgRFUUKGDUEERxGIE0AUhcZQUlIIB8ECU8=')],
-  [D('KQUXAEE6HEEGG1ZEXlwkHgMcAD0JQQAdFVoQWS8IUAUOIRkY'),D('EQAVCRI2TRYTABVZEFkvAwQABCFNOhMQA11EGDIbGQU8cx4JHQNWeBBZLEwSDQY0BA8VVA9eRRY=')],[D('IA8TBxM3BA8VVAJeEFktAFADDzwaD1IYF0ZDGC4KUAkXOgwVGxsY'),D('GA1QBAg4CEEYFQxLDw==')],
-  [D('JwUEBgQgHgYAFRs='),D('AwkVGE8=')],[D('JQURDw88HgQWVAFYRFBhARUbDicFBB4dGVxR'),D('GAMFSAwyFEEQEVZUXkwoGBwNBXMZDlISH19RViIFEQRBMAIMAhEYQlFMKAMeRg==')],[D('LAUDGwg/CEEZGhlGQxg2BBUaBHMEFVIdBQ=='),D('FQQVSAI8HRgCFQVFURgqAh8fEnMaCRcGExFZTGEFA0gAJ00AHhhWRVlVJB9e')],[D('JAITCQMmAQAGGwQ='),D('EgMFBgUgTQ0XEx9FHhgSBBkYQToZTw==')],[D('MR4VDgAxGA0TABNVEFksGRwBFTY='),D('EgMFBgUgTQ0XEx9FHhgSBBkYQToZTw==')],
-  [D('IwkVBkE1DBNSEQBUXhggH1AMBDAEBRcQ'),D('AgMFBAVzFA4HVBNHVVZhDQNIBTYOCBYREhFEV2EBEQMEcwAOABFWQlVWMglP')],[D('NR4RDwQ3FEEdElZVUUo1BFAYDTIKFBcdBQ=='),D('CB4fBggwQw==')],[D('KEwYCRc2TQBSEBNWQl0kTBkGQSAMExEVBVw='),D('AgMAEREyHhUTVBJURF0iGBUMTw==')],
-  [D('Lw0GEUEgCAAeBw=='),D('AARQEQQgQUFBREYRU1cvChkaDDYJQREbBkhAWTIYERtP')]];
-const _qb9=[[D('JQUUSBg8GEEYAQVFEF40DxsBDzRNEhMNVlBSVzQYUAUE'),D('JgMCAQ0/DEEFFQRXUUok')],[D('KAhQAhQgGUEeHR1UEEwuTBkGFTYfCxcXAhFWVzNMEUgMPAAEHAA='),D('NgQRHEEqAhRVBhMRQl0nCQIaCD0KQQYbVlBDGC0FHh0Z')],
-  [D('KEsUSAsmHhVSGB9aVRg1A1ABDycIExgRFUUQXi4eUAlBPgIMFxoC'),D('NgQRHEEqAhRVBhMRQl0nCQIaCD0KQQYbVlBDGC0FHh0Z')],[D('NQNQCgRzCwAbBlZIX01hBBEeBHMZDlIcF0dVGCBMBg0TKk0JGxMeEVlJ'),D('KQUXAEE6HEEGG1ZEXlwkHgMcAD0JQQAdFVoQWS8IUAUOIRkY')],
-  [D('IA8TBxM3BA8VVAJeEFktAFADDzwaD1IYF0ZDGC4KUAkXOgwVGxsY'),D('IA8TBxM3BA8VVAJeEFktAFADDzwaD1IYF0ZDGC4KUAkXOgwVGxsY')],[D('NQQVSAc6GQ8XBwVWQlksTAAJAjYfQQYRBUU='),D('JwUEBgQgHgYAFRs=')],
-  [D('NQQVSAc6GQ8XBwVWQlksjvTKQSMMAhcGVkVVSzU='),D('JwUEBgQgHgYAFRs=')],[D('JQUUSBg8GEEXAhNDEFAkDQJIFTsIQQYGF1ZVXDhMHw5BNwwTBhxWQVxZJhkVARI='),D('NR4RDwQ3FEEdElZVUUo1BFAYDTIKFBcdBQ==')],
-  [D('NgMCA0E7DBJSFhNUXhgxHh8LBDYJCBwTVlheGC4eFA0TcxkOUhYEWF5fYRwVGgc2DhUbGxg='),D('JAITCQMmAQAGGwQ=')],[D('JwMCSABzAxQfFhNDEFcnTAkNACEeQRwbARFHVzMHUAAAIE0DFxEYEUBKLg8VDQU6AwY='),D('JAITCQMmAQAGGwQ=')],
-  [D('NQQVSAw6HhIbGBMRW1YuGwNIFjsIExdUH0UQUTJMERxBMgENUgAfXFVL'),D('LAUDGwg/CEEZGhlGQxg2BBUaBHMEFVIdBQ==')],[D('KQ0GDUEqAhRSEQBUQhgjCRUGQTUME1IRAFReGCAfUAwEMAQFFxA='),D('IwkVBkE1DBNSEQBUXhggH1AMBDAEBRcQ')],
-  [D('KQ0DSAA9FA4cEVZDVVktAAlIAzYID1ISF0MQXTcJHkgAIE0FFxcfVVVc'),D('IwkVBkE1DBNSEQBUXhggH1AMBDAEBRcQ')],
-  [D('KApQEQ4mTQ4AVBcRXFc3CRRIDj0IQRoVBRFSXSQCUAwIMgoPHQcTVRBPKBgYSAw2Hg4GHBNdWVcsDQ=='),D('JQURDw88HgQWVAFYRFBhARUbDicFBB4dGVxR')],[D('KApQEQ4mTQ4AVBcRXFc3CRRIDj0IQQUVBRFUUSALHgcSNglBBR0CWRBVJB8fHAk2AQgdGRc='),D('JQURDw88HgQWVAFYRFBhARUbDicFBB4dGVxR')]];
+const _qab=[[D('JgMCAQ0/DEEFFQRXUEIk'),D('AARQEQQgQUFBREYRUl8vChkaDDYJQREbBkhBUTIYERtP')],[D('NgQRHEEqAhRVBhMRQ1UnCQIaCD0KQQYbVlBCEC0FHh0Z'),D('CEsUSAsmHhVSGB9aVBA1A1ABDycIExgRFUULEDUEERxGIE0AUhcZQUhAIB8ECU8=')],
+  [D('KQUXAEE6HEEGG1ZEX1QkHgMcAD0JQQAdFVoRUS8IUAUOIRkY'),D('EQAVCRI2TRYTABVZEVEvAwQABCFNOhMQA11FEDIbGQU8cx4JHQNWeBFRLEwSDQY0BA8VVA9eRB4=')],[D('IA8TBxM3BA8VVAJeEVEtAFADDzwaD1IYF0ZCEC4KUAkXOgwVGxsY'),D('GA1QBAg4CEEYFQxLDg==')],
+  [D('JwUEBgQgHgYAFRs='),D('AwkVGE8=')],[D('JQURDw88HgQWVAFYRVhhARUbDicFBB4dGVxQ'),D('GAMFSAwyFEEQEVZUX0QoGBwNBXMZDlISH19QXiIFEQRBMAIMAhEYQlBEKAMeRg==')],[D('LAUDGwg/CEEZGhlGQhA2BBUaBHMEFVIdBQ=='),D('FQQVSAI8HRgCFQVFUBAqAh8fEnMaCRcGExFYRGEFA0gAJ00AHhhWRVhdJB9e')],[D('JAITCQMmAQAGGwQ='),D('EgMFBgUgTQ0XEx9FHxASBBkYQToZTw==')],[D('MR4VDgAxGA0TABNVEVEsGRwBFTY='),D('EgMFBgUgTQ0XEx9FHxASBBkYQToZTw==')],
+  [D('IwkVBkE1DBNSEQBUXxAgH1AMBDAEBRcQ'),D('AgMFBAVzFA4HVBNHVF5hDQNIBTYOCBYREhFFX2EBEQMEcwAOABFWQlReMglP')],[D('NR4RDwQ3FEEdElZVUEI1BFAYDTIKFBcdBQ=='),D('CB4fBggwQw==')],[D('KEwYCRc2TQBSEBNWQ1UkTBkGQSAMExEVBVw='),D('AgMAEREyHhUTVBJURVUiGBUMTw==')],
+  [D('Lw0GEUEgCAAeBw=='),D('AARQEQQgQUFBREYRUl8vChkaDDYJQREbBkhBUTIYERtP')]];
+const _qb9=[[D('JQUUSBg8GEEYAQVFEVY0DxsBDzRNEhMNVlBTXzQYUAUE'),D('JgMCAQ0/DEEFFQRXUEIk')],[D('KAhQAhQgGUEeHR1UEUQuTBkGFTYfCxcXAhFXXzNMEUgMPAAEHAA='),D('NgQRHEEqAhRVBhMRQ1UnCQIaCD0KQQYbVlBCEC0FHh0Z')],
+  [D('KEsUSAsmHhVSGB9aVBA1A1ABDycIExgRFUURVi4eUAlBPgIMFxoC'),D('NgQRHEEqAhRVBhMRQ1UnCQIaCD0KQQYbVlBCEC0FHh0Z')],[D('NQNQCgRzCwAbBlZIXkVhBBEeBHMZDlIcF0dUECBMBg0TKk0JGxMeEVhB'),D('KQUXAEE6HEEGG1ZEX1QkHgMcAD0JQQAdFVoRUS8IUAUOIRkY')],
+  [D('IA8TBxM3BA8VVAJeEVEtAFADDzwaD1IYF0ZCEC4KUAkXOgwVGxsY'),D('IA8TBxM3BA8VVAJeEVEtAFADDzwaD1IYF0ZCEC4KUAkXOgwVGxsY')],[D('NQQVSAc6GQ8XBwVWQ1EsTAAJAjYfQQYRBUU='),D('JwUEBgQgHgYAFRs=')],
+  [D('NQQVSAc6GQ8XBwVWQ1EsjvTKQSMMAhcGVkVUQzU='),D('JwUEBgQgHgYAFRs=')],[D('JQUUSBg8GEEXAhNDEVgkDQJIFTsIQQYGF1ZUVDhMHw5BNwwTBhxWQV1RJhkVARI='),D('NR4RDwQ3FEEdElZVUEI1BFAYDTIKFBcdBQ==')],
+  [D('NgMCA0E7DBJSFhNUXxAxHh8LBDYJCBwTVlhfEC4eFA0TcxkOUhYEWF9XYRwVGgc2DhUbGxg='),D('JAITCQMmAQAGGwQ=')],[D('JwMCSABzAxQfFhNDEV8nTAkNACEeQRwbARFGXzMHUAAAIE0DFxEYEUFCLg8VDQU6AwY='),D('JAITCQMmAQAGGwQ=')],
+  [D('NQQVSAw6HhIbGBMRWl4uGwNIFjsIExdUH0URWTJMERxBMgENUgAfXFRD'),D('LAUDGwg/CEEZGhlGQhA2BBUaBHMEFVIdBQ==')],[D('KQ0GDUEqAhRSEQBUQxAjCRUGQTUME1IRAFRfECAfUAwEMAQFFxA='),D('IwkVBkE1DBNSEQBUXxAgH1AMBDAEBRcQ')],
+  [D('KQ0DSAA9FA4cEVZDVFEtAAlIAzYID1ISF0MRVTcJHkgAIE0FFxcfVVRU'),D('IwkVBkE1DBNSEQBUXxAgH1AMBDAEBRcQ')],
+  [D('KApQEQ4mTQ4AVBcRXV83CRRIDj0IQRoVBRFTVSQCUAwIMgoPHQcTVRFHKBgYSAw2Hg4GHBNdWF8sDQ=='),D('JQURDw88HgQWVAFYRVhhARUbDicFBB4dGVxQ')],[D('KApQEQ4mTQ4AVBcRXV83CRRIDj0IQQUVBRFVWSALHgcSNglBBR0CWRFdJB8fHAk2AQgdGRc='),D('JQURDw88HgQWVAFYRVhhARUbDicFBB4dGVxQ')]];
 function _qc0(c){const s=ta.value.slice(Math.max(0,c-90),c).toLowerCase().replace(/[’‘]/g,D('Zg==')).replace(/,/g,D('')).replace(/\s+/g,D('YQ==')).replace(/[.!?]$/,D(''));
   for(const[o,k]of _qb9)if(s.slice(-o.length)===o&&!_q7a(s[s.length-o.length-1]))return _qb2(k);return null}
 const _qb2=s=>{s=s.toLowerCase();for(const[k,r]of _qab)if(s.indexOf(k)>=0)return r;return null};
-const _q9d=[D('JAERHAQ='),D('IBwABARzAwQFABlf'),D('LwkHHA49TQwXBwVQV10xDRQ='),D('LAkDGwA0CBETEA=='),D('KRUADRMwDBMW'),D('MQUAGAg9'),D('MBkZCwonDAoX'),D('JBsfGg03'),D('IhUSDRM3AgY='),D('LhwVBgU8Dg=='),
-  D('IgMABAA9CQ=='),D('IBwABARzBAgb'),D('LA0TAQ8nAhIaVAZeQkwgDhwN'),D('MQMHDRMxAg4ZVBJEXw=='),D('NRsVBhU6CBUaVBdfXlE3CQIbACEUQR8VFVheTC4fGA=='),D('IgARGgggGg4AHwU='),D('LA0THxM6GQQ='),D('LA0TGAA6AxU='),
-  D('KBwfDEE+BA8b'),D('KBwfDEE7BEwUHQ=='),D('KB8ZDwkn'),D('JlhQCxQxCA=='),D('MQMHDRNzAAARVBEFEFs0DhU='),D('MRkTA0E+AhQBEQ=='),D('KQMTAwQqTREHFx0RXVc0HxU='),D('MQkCDg4hAAA='),D('KAERC0E0Xg=='),D('IgARBRI7CA0eVB9TX1cq')];
+const _q9d=[D('JAERHAQ='),D('IBwABARzAwQFABlf'),D('LwkHHA49TQwXBwVQVlUxDRQ='),D('LAkDGwA0CBETEA=='),D('KRUADRMwDBMW'),D('MQUAGAg9'),D('MBkZCwonDAoX'),D('JBsfGg03'),D('IhUSDRM3AgY='),D('LhwVBgU8Dg=='),
+  D('IgMABAA9CQ=='),D('IBwABARzBAgb'),D('LA0TAQ8nAhIaVAZeQ0QgDhwN'),D('MQMHDRMxAg4ZVBJEXg=='),D('NRsVBhU6CBUaVBdfX1k3CQIbACEUQR8VFVhfRC4fGA=='),D('IgARGgggGg4AHwU='),D('LA0THxM6GQQ='),D('LA0TGAA6AxU='),
+  D('KBwfDEE+BA8b'),D('KBwfDEE7BEwUHQ=='),D('KB8ZDwkn'),D('JlhQCxQxCA=='),D('MQMHDRNzAAARVBEFEVM0DhU='),D('MRkTA0E+AhQBEQ=='),D('KQMTAwQqTREHFx0RXF80HxU='),D('MQkCDg4hAAA='),D('KAERC0E0Xg=='),D('IgARBRI7CA0eVB9TXl8q')];
 let _q49=false;
 function _q50(c){const v=ta.value,end=v[c-1];if(!end||_q7a(end)||end===D('bA=='))return null;const s=v.slice(0,c-1);
   for(const[o,n]of _q42){if(s.slice(-o.length)!==o||_q7a(s[s.length-o.length-1]))continue;
@@ -1047,13 +1065,13 @@ function _q57(){const c=ta.selectionStart;if(_q49||recv||pasting||mode!==D('NgMC
   const sp=_q50(c)||_qc0(c)||_q3b(c)||_q26(ta.value.slice(Math.max(0,c-80),c));if(sp)return flash(sp);
   const tail=ta.value.slice(Math.max(0,c-48),c).toLowerCase().replace(/[.!?]$/,D(''));
   const starts=n=>n<=tail.length&&(n===tail.length?c<=48:/\W/.test(tail[tail.length-n-1]));
-  const rt=ta.value.slice(Math.max(0,c-49),c).toLowerCase();if(rt&&!_q7a(rt.slice(-1))&&!/\d/.test(rt.slice(-1))){const tl=rt.slice(0,-1);for(const[L,r]of [[_qa4,D('EgMdDRU7BA8VVAJeRFktAAlICTIdERcaE1Ue')],[_q9d,D('FQQZBgpzCQgUEhNDVVY1QlAnE3MfAAYcE0McGDUEGQYKcwkIARcZX0RRLxkVDE8=')],[_q96,D('DwMHSBU7DBVVB1ZCX1UkGBgBDzRNKFIcF0dVVmYYUBsENgNBGxpWUBBULgIXSBY7BA0XWg==')]])for(const w of L)if(tl.slice(-w.length)===w&&(tl.length===w.length?c<=49:!_q7a(tl[tl.length-w.length-1])))return flash(r)}
+  const rt=ta.value.slice(Math.max(0,c-49),c).toLowerCase();if(rt&&!_q7a(rt.slice(-1))&&!/\d/.test(rt.slice(-1))){const tl=rt.slice(0,-1);for(const[L,r]of [[_qa4,D('EgMdDRU7BA8VVAJeRVEtAAlICTIdERcaE1Uf')],[_q9d,D('FQQZBgpzCQgUEhNDVF41QlAnE3MfAAYcE0MdEDUEGQYKcwkIARcZX0VZLxkVDE8=')],[_q96,D('DwMHSBU7DBVVB1ZCXl0kGBgBDzRNKFIcF0dUXmYYUBsENgNBGxpWUBFcLgIXSBY7BA0XWg==')]])for(const w of L)if(tl.slice(-w.length)===w&&(tl.length===w.length?c<=49:!_q7a(tl[tl.length-w.length-1])))return flash(r)}
   for(const[w,f]of _q81)if(tail.slice(-w.length)===w&&starts(w.length))return f();
   for(const[w,r]of _qa)if(tail.slice(-w.length)===w&&starts(w.length))return flash(r||_q11());
   for(const[n,x,r]of _q18)if(starts(n)&&_q6c(tail.slice(-n))===x)return flash(r)}
 const _q5e=[D('AB4CBxYGHQ=='),D('AB4CBxYGHQ=='),D('AB4CBxYXAhYc'),D('AB4CBxYXAhYc'),D('AB4CBxYfCAcG'),D('AB4CBxYBBAYaAA=='),D('AB4CBxYfCAcG'),D('AB4CBxYBBAYaAA=='),D('CgkJKg=='),D('CgkJKQ==')];let _q65=0;
 document.addEventListener(D('KgkJDA4kAw=='),e=>{if(!on||mode!==D('NgMCDA=='))return;_q65=e.code===_q5e[_q65]?_q65+1:e.code===_q5e[0]?1:0;
-  if(_q65===_q5e.length){_q65=0;lcd.classList.remove(D('JwAZGA=='));void lcd.offsetWidth;lcd.classList.add(D('JwAZGA=='));setTimeout(()=>flash(D('clxQDRknHwBSGB9HVUtvTCUbBHMZCRcZVkVfGDYeGRwEfQ==')),50)}},true);
+  if(_q65===_q5e.length){_q65=0;lcd.classList.remove(D('JwAZGA=='));void lcd.offsetWidth;lcd.classList.add(D('JwAZGA=='));setTimeout(()=>flash(D('clxQDRknHwBSGB9HVENvTCUbBHMZCRcZVkVeEDYeGRwEfQ==')),50)}},true);
 
 function calcRows(n){const rows=[invRow(t('calc_hdr'))];const room=n-2;
   const hist=calcHist.slice(-room);for(let i=0;i<room;i++)rows.push(hist[i]?plain(hist[i]):'');
@@ -1186,9 +1204,16 @@ function moveVert(d,extend){const lines=wrap(ta.value),c=caret(),li=findLine(lin
   if(c!==vertCaret||goalX==null)goalX=textW(ta.value.slice(lines[li].s,c));   // caret moved some other way: start afresh
   const p=t<0?0:t>=lines.length?ta.value.length:posAtX(lines,t,goalX);
   setSel(p,extend);vertCaret=caret()}
-function lineHome(extend){const lines=wrap(ta.value,cols());setSel(lines[findLine(lines,caret())].s,extend)}
-function lineEndKey(extend){const lines=wrap(ta.value,cols());setSel(lineEnd(lines,findLine(lines,caret())),extend)}
-function cycleFont(d=1){S.font=(S.font+d+FONTS.length)%FONTS.length;save();layout()}
+// home and end (the keys and the device buttons) go to the start and end of the file
+function fileHome(extend){setSel(0,extend)}
+function fileEnd(extend){setSel(ta.value.length,extend)}
+function cycleFont(d=1){if(sizeByPct())return stepPct(d);S.font=(S.font+d+FONTS.length)%FONTS.length;save();layout()}
+// Size by percentage: 100% is the Standard (6-line) text size on the normal screen; as many lines show as fit
+const PCTS=[50,60,70,80,90,100,110,125,150,175,200,250,300];
+const sizeByPct=()=>S.sizeBy==='pct';
+const pctV=()=>PCTS.includes(S.pct)?S.pct:100;
+function stepPct(d){const i=PCTS.indexOf(pctV());S.pct=PCTS[Math.max(0,Math.min(PCTS.length-1,i+d))];save();layout()}
+function stepSizeBy(){S.sizeBy=sizeByPct()?'lines':'pct';save();layout()}
 
 function doFind(){const q=cmd.value;S.lastFind=q;save();setMode('word');if(!q)return;
   const hay=ta.value.toLowerCase(),ql=q.toLowerCase();let i=hay.indexOf(ql,ta.selectionEnd);if(i===-1)i=hay.indexOf(ql);
@@ -1609,8 +1634,8 @@ function pressKey(k){
     case 'spell':startSpell();break;
     case 'find':setMode('find');break;
     case 'clear':setMode('clear');break;
-    case 'home':lineHome();break;
-    case 'end':lineEndKey();break;
+    case 'home':fileHome();break;
+    case 'end':fileEnd();break;
     case 'send':if(ta.value){sendSel=0;setMode('sendmenu')}else flash(t('m_empty'));break;
   }
   if(mode==='word')ta.focus({preventScroll:true})}
@@ -1647,8 +1672,8 @@ ta.addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey)return;   // word/document jumps (Ctrl/Alt/Cmd + arrows, Home, End) stay native
   const x=e.shiftKey;
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();moveVert(e.key==='ArrowUp'?-1:1,x)}
-  else if(e.key==='Home'){e.preventDefault();lineHome(x)}
-  else if(e.key==='End'){e.preventDefault();lineEndKey(x)}
+  else if(e.key==='Home'){e.preventDefault();fileHome(x)}
+  else if(e.key==='End'){e.preventDefault();fileEnd(x)}
 });
 ['keyup','select','click','focus'].forEach(ev=>ta.addEventListener(ev,()=>{if(mode==='word'){syncFile();render()}}));
 document.addEventListener('selectionchange',()=>{if(document.activeElement===ta&&mode==='word')render()});
@@ -2808,7 +2833,7 @@ function startSetup(){if(!firstBoot||S.setupDone)return;
 
 // ---------- boot ----------
 function applySelGap(){screen.classList.toggle('nogap',S.selGap===false)}
-window.__t=t;applySelGap();setTimeout(scanTextGroups,0);applyDevice();applyBevels();applyKeyCols();applyActFile();applyUserCss();applyWall();syncDeskWin();applyPower();applyFrame();applyDevPos();
+window.__t=t;applySelGap();setTimeout(scanTextGroups,0);applyDevice();applyBevels();applyKeyCols();applyActFile();applyLogo();applyUserCss();applyWall();syncDeskWin();applyPower();applyFrame();applyDevPos();
 applyTheme();loadFile();
 {const first=BUNDLE&&localStorage.getItem(PACK_KEY)==null;   // Multilingual edition, first start: install every bundled pack
  applyPacks();

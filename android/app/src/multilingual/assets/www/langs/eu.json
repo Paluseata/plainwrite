@@ -220,7 +220,13 @@
   "replace_q": "{0}. fitxategia {1}(r)ekin ordeztu?",
   "replace_yn": "Y = ordeztu   N = utzi",
   "m_opened": "{0} {1}. fitxategian ireki da",
-  "m_badtxt": "Ezin da fitxategi hori ireki"
+  "m_badtxt": "Ezin da fitxategi hori ireki",
+  "cp_logo": "Logotipoa: ◂ {0} ▸",
+  "font_sizeby": "Tamaina: ◂ {0} ▸",
+  "sb_lines": "Lerroak",
+  "sb_pct": "Ehunekoa",
+  "font_pct": "Tamaina: ◂ {0}% ▸",
+  "cp_fontpct": "Letra-tipoa: {0}, {1}%"
  },
  "keyboards": [
   {
