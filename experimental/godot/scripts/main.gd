@@ -596,6 +596,7 @@ func device_items() -> Array:
 	var k = int(S.bg_kind)
 	var out = [
 		["palette", "Screen: ◂ %s ▸" % Store.palette().name],
+		["logo", "Logo: ◂ %s ▸" % ("PLAINWRITE" if S.get("logo_caps", true) else "plainwrite")],
 		["border", "Screen border: %s" % ("On" if S.screen_border else "Off")],
 		["shadow", "Device shadow: ◂ %s× ▸" % _num(S.shadow)],
 		["pwr", "Power colour: ◂ %s ▸" % _pwr_name()],
@@ -645,6 +646,8 @@ func device_step(d: int) -> void:
 			S.shadow = clamp(float(S.shadow) + 0.25 * e, 0.0, 3.0)
 		"border":
 			S.screen_border = not S.screen_border
+		"logo":
+			S.logo_caps = not S.get("logo_caps", true)
 		"bordercol":
 			S.border_col = wrapi(int(S.border_col) + e, 0, Store.BORDER_COLS.size())
 		"pwr":
@@ -883,11 +886,11 @@ func _word_key(event) -> void:
 		KEY_PAGEDOWN:
 			w.vertical(lcd.lines_n, sh)
 			edited = false
-		KEY_HOME:
-			w.home(sh, ctrl)
+		KEY_HOME:               # Home and End go to the start and end of the file
+			w.home(sh, true)
 			edited = false
 		KEY_END:
-			w.end(sh, ctrl)
+			w.end(sh, true)
 			edited = false
 		KEY_BACKSPACE:
 			w.backspace(ctrl)

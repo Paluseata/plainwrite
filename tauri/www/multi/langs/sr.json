@@ -220,7 +220,13 @@
   "replace_q": "Zameniti datoteku {0} datotekom {1}?",
   "replace_yn": "Y = zameni   N = otkaži",
   "m_opened": "{0} otvoreno u datoteci {1}",
-  "m_badtxt": "Ta datoteka ne može da se otvori"
+  "m_badtxt": "Ta datoteka ne može da se otvori",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Veličina po: ◂ {0} ▸",
+  "sb_lines": "Redovi",
+  "sb_pct": "Procenat",
+  "font_pct": "Veličina: ◂ {0}% ▸",
+  "cp_fontpct": "Font: {0}, {1}%"
  },
  "keyboards": [
   {

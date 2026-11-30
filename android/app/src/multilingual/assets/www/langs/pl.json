@@ -220,7 +220,13 @@
   "replace_q": "Zastąpić plik {0} plikiem {1}?",
   "replace_yn": "Y = zastąp   N = anuluj",
   "m_opened": "Otwarto {0} w pliku {1}",
-  "m_badtxt": "Nie można otworzyć tego pliku"
+  "m_badtxt": "Nie można otworzyć tego pliku",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Rozmiar wg: ◂ {0} ▸",
+  "sb_lines": "Wiersze",
+  "sb_pct": "Procent",
+  "font_pct": "Rozmiar: ◂ {0}% ▸",
+  "cp_fontpct": "Czcionka: {0}, {1}%"
  },
  "keyboards": [
   {

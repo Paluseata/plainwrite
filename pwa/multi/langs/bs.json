@@ -221,7 +221,13 @@
   "replace_q": "Zamijeniti fajl {0} fajlom {1}?",
   "replace_yn": "Y = zamijeni   N = odustani",
   "m_opened": "{0} otvoren u fajlu {1}",
-  "m_badtxt": "Taj fajl se ne može otvoriti"
+  "m_badtxt": "Taj fajl se ne može otvoriti",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Veličina po: ◂ {0} ▸",
+  "sb_lines": "Redovi",
+  "sb_pct": "Procenat",
+  "font_pct": "Veličina: ◂ {0}% ▸",
+  "cp_fontpct": "Font: {0}, {1}%"
  },
  "keyboards": [
   {

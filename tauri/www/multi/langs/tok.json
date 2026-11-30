@@ -220,7 +220,13 @@
   "replace_q": "lipu {0} li kama {1} anu seme?",
   "replace_yn": "Y = ante   N = ala",
   "m_opened": "lipu {1} li jo e {0}",
-  "m_badtxt": "mi ken ala open e lipu ni"
+  "m_badtxt": "mi ken ala open e lipu ni",
+  "cp_logo": "sitelen nimi: ◂ {0} ▸",
+  "font_sizeby": "suli kepeken: ◂ {0} ▸",
+  "sb_lines": "linja",
+  "sb_pct": "nanpa ale",
+  "font_pct": "suli: ◂ {0}% ▸",
+  "cp_fontpct": "nasin sitelen: {0}, {1}%"
  },
  "keyboards": []
 }

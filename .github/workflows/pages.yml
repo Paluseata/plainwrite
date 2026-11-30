@@ -50,7 +50,7 @@ jobs:
           redirect english en
           redirect multilingual multi
           cp pwa/index.html _site/index.html
-          cp logo/plainwrite-wordmark-light.svg logo/plainwrite-icon.svg _site/
+          cp logo/plainwrite-wordmark-light.svg logo/plainwrite-wordmark-caps-light.svg logo/plainwrite-icon.svg _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

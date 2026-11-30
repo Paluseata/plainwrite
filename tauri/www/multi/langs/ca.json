@@ -220,7 +220,13 @@
   "replace_q": "Vols substituir el fitxer {0} per {1}?",
   "replace_yn": "Y = substitueix   N = cancel·la",
   "m_opened": "{0} obert al fitxer {1}",
-  "m_badtxt": "No es pot obrir aquest fitxer"
+  "m_badtxt": "No es pot obrir aquest fitxer",
+  "cp_logo": "Logotip: ◂ {0} ▸",
+  "font_sizeby": "Mida per: ◂ {0} ▸",
+  "sb_lines": "Línies",
+  "sb_pct": "Percentatge",
+  "font_pct": "Mida: ◂ {0}% ▸",
+  "cp_fontpct": "Lletra: {0}, {1}%"
  },
  "keyboards": [
   {

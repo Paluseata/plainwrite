@@ -220,7 +220,13 @@
   "replace_q": "Ĉu anstataŭigi dosieron {0} per {1}?",
   "replace_yn": "Y = anstataŭigi   N = nuligi",
   "m_opened": "{0} malfermita en dosiero {1}",
-  "m_badtxt": "Ne eblas malfermi tiun dosieron"
+  "m_badtxt": "Ne eblas malfermi tiun dosieron",
+  "cp_logo": "Emblemo: ◂ {0} ▸",
+  "font_sizeby": "Grando laŭ: ◂ {0} ▸",
+  "sb_lines": "Linioj",
+  "sb_pct": "Procento",
+  "font_pct": "Grando: ◂ {0}% ▸",
+  "cp_fontpct": "Tiparo: {0}, {1}%"
  },
  "keyboards": [
   {

@@ -220,7 +220,13 @@
   "replace_q": "Datei {0} durch {1} ersetzen?",
   "replace_yn": "Y = ersetzen   N = abbrechen",
   "m_opened": "{0} in Datei {1} geöffnet",
-  "m_badtxt": "Diese Datei lässt sich nicht öffnen"
+  "m_badtxt": "Diese Datei lässt sich nicht öffnen",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Größe nach: ◂ {0} ▸",
+  "sb_lines": "Zeilen",
+  "sb_pct": "Prozent",
+  "font_pct": "Größe: ◂ {0}% ▸",
+  "cp_fontpct": "Schrift: {0}, {1}%"
  },
  "keyboards": [
   {

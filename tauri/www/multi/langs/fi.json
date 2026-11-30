@@ -220,7 +220,13 @@
   "replace_q": "Korvataanko tiedosto {0} tiedostolla {1}?",
   "replace_yn": "Y = korvaa   N = peruuta",
   "m_opened": "{0} avattu tiedostoon {1}",
-  "m_badtxt": "Tiedostoa ei voi avata"
+  "m_badtxt": "Tiedostoa ei voi avata",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Koko: ◂ {0} ▸",
+  "sb_lines": "Rivit",
+  "sb_pct": "Prosentti",
+  "font_pct": "Koko: ◂ {0}% ▸",
+  "cp_fontpct": "Fontti: {0}, {1}%"
  },
  "keyboards": [
   {

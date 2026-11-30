@@ -220,7 +220,13 @@
   "replace_q": "Zamenjam datoteko {0} z {1}?",
   "replace_yn": "Y = zamenjaj   N = prekliči",
   "m_opened": "{0} odprta v datoteki {1}",
-  "m_badtxt": "Te datoteke ni mogoče odpreti"
+  "m_badtxt": "Te datoteke ni mogoče odpreti",
+  "cp_logo": "Logotip: ◂ {0} ▸",
+  "font_sizeby": "Velikost po: ◂ {0} ▸",
+  "sb_lines": "Vrstice",
+  "sb_pct": "Odstotki",
+  "font_pct": "Velikost: ◂ {0}% ▸",
+  "cp_fontpct": "Pisava: {0}, {1}%"
  },
  "keyboards": [
   {

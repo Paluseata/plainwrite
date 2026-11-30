@@ -220,7 +220,13 @@
   "replace_q": "Kas asendada fail {0} failiga {1}?",
   "replace_yn": "Y = asenda   N = loobu",
   "m_opened": "{0} avati failis {1}",
-  "m_badtxt": "Seda faili ei saa avada"
+  "m_badtxt": "Seda faili ei saa avada",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Suurus: ◂ {0} ▸",
+  "sb_lines": "Read",
+  "sb_pct": "Protsent",
+  "font_pct": "Suurus: ◂ {0}% ▸",
+  "cp_fontpct": "Kiri: {0}, {1}%"
  },
  "keyboards": [
   {

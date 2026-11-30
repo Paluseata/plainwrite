@@ -220,7 +220,13 @@
   "replace_q": "Ersätt fil {0} med {1}?",
   "replace_yn": "Y = ersätt   N = avbryt",
   "m_opened": "{0} öppnad i fil {1}",
-  "m_badtxt": "Filen kan inte öppnas"
+  "m_badtxt": "Filen kan inte öppnas",
+  "cp_logo": "Logotyp: ◂ {0} ▸",
+  "font_sizeby": "Storlek efter: ◂ {0} ▸",
+  "sb_lines": "Rader",
+  "sb_pct": "Procent",
+  "font_pct": "Storlek: ◂ {0}% ▸",
+  "cp_fontpct": "Typsnitt: {0}, {1}%"
  },
  "keyboards": [
   {

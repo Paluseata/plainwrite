@@ -96,6 +96,9 @@ func _draw_row(i: int, row: Dictionary, bg: Color, ink: Color) -> void:
 
 func _draw_logo(ink: Color) -> void:
 	var big = Store.font(int(max(2, dot * 2)))
+	if Store.S.get("logo_caps", true):
+		_draw_logo_caps(big, ink)
+		return
 	var w1 = big.get_string_size("plain").x
 	var w2 = big.get_string_size(logo_text.substr(5)).x
 	var x = rect_size.x / 2.0 - (w1 + w2) / 2.0
@@ -103,6 +106,22 @@ func _draw_logo(ink: Color) -> void:
 	draw_string(big, Vector2(x, y), "plain", ink)
 	draw_string(big, Vector2(x + max(1, dot), y), "plain", ink)    # "plain" in bold
 	draw_string(big, Vector2(x + w1 + max(1, dot), y), logo_text.substr(5), ink)
+
+
+# PLAINWRITE: all capitals, bold, with wide spacing between the letters (the default logo)
+func _draw_logo_caps(big: Font, ink: Color) -> void:
+	var t = logo_text.to_upper()
+	var gap = big.get_string_size("M").x * 0.35
+	var total = 0.0
+	for ch in t:
+		total += big.get_string_size(ch).x
+	total += gap * (t.length() - 1)
+	var x = rect_size.x / 2.0 - total / 2.0
+	var y = rect_size.y / 2.0 + big.get_ascent() / 2.0 - dot * 2
+	for ch in t:
+		draw_string(big, Vector2(x, y), ch, ink)
+		draw_string(big, Vector2(x + max(1, dot), y), ch, ink)    # bold
+		x += big.get_string_size(ch).x + gap
 
 
 func _draw_writer(bg: Color, ink: Color) -> void:

@@ -222,7 +222,13 @@
   "replace_q": "Erstatte fil {0} med {1}?",
   "replace_yn": "Y = erstatt   N = avbryt",
   "m_opened": "{0} åpnet i fil {1}",
-  "m_badtxt": "Kan ikke åpne filen"
+  "m_badtxt": "Kan ikke åpne filen",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Størrelse etter: ◂ {0} ▸",
+  "sb_lines": "Linjer",
+  "sb_pct": "Prosent",
+  "font_pct": "Størrelse: ◂ {0}% ▸",
+  "cp_fontpct": "Skrift: {0}, {1}%"
  },
  "keyboards": [
   {

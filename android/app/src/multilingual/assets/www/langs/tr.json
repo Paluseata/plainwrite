@@ -220,7 +220,13 @@
   "replace_q": "Dosya {0}, {1} ile değiştirilsin mi?",
   "replace_yn": "Y = değiştir   N = iptal",
   "m_opened": "{0}, dosya {1} içinde açıldı",
-  "m_badtxt": "Bu dosya açılamıyor"
+  "m_badtxt": "Bu dosya açılamıyor",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Boyut ölçüsü: ◂ {0} ▸",
+  "sb_lines": "Satır",
+  "sb_pct": "Yüzde",
+  "font_pct": "Boyut: ◂ {0}% ▸",
+  "cp_fontpct": "Yazı tipi: {0}, {1}%"
  },
  "keyboards": [
   {

@@ -221,7 +221,13 @@
   "replace_q": "Ganti File {0} dengan {1}?",
   "replace_yn": "Y = ganti   N = batal",
   "m_opened": "{0} dibuka di File {1}",
-  "m_badtxt": "File itu tidak dapat dibuka"
+  "m_badtxt": "File itu tidak dapat dibuka",
+  "cp_logo": "Logo: ◂ {0} ▸",
+  "font_sizeby": "Ukuran menurut: ◂ {0} ▸",
+  "sb_lines": "Baris",
+  "sb_pct": "Persentase",
+  "font_pct": "Ukuran: ◂ {0}% ▸",
+  "cp_fontpct": "Fon: {0}, {1}%"
  },
  "keyboards": []
 }
